@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Barbería en San Martín, Buenos Aires | Dominican BarberShop San Martín</title>
+  <meta name="description" content="Dominican BarberShop San Martín en Int. Alberto M. Campos 1810. Cortes, perfilado de barba y combos. Pedí tu turno por WhatsApp.">
+  <meta name="keywords" content="barbería San Martín, barbería dominicana San Martín, corte de cabello Buenos Aires, perfilado de barba, Dominican BarberShop">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dominican BarberShop San Martín | Barbería en San Martín">
+  <meta property="og:description" content="Cortes, perfilado de barba y combos en San Martín, Buenos Aires. Pedí tu turno por WhatsApp.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1200">
+  <meta property="og:locale" content="es_AR">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0a0a0a',
+            'ink-soft': '#161616',
+            paper: '#fafafa',
+            azul: '#1d4ed8',
+            'azul-light': '#3b82f6'
+          },
+          fontFamily: {
+            display: ['"Bebas Neue"', 'Impact', 'sans-serif'],
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    html { scroll-padding-top: 6rem; }
+    /* Piso damero clásico en blanco y negro */
+    .damero {
+      background-color: #fafafa;
+      background-image: conic-gradient(#0a0a0a 25%, #fafafa 0 50%, #0a0a0a 0 75%, #fafafa 0);
+      background-size: 32px 32px;
+    }
+  </style>
+</head>
+
+<body class="bg-ink text-paper font-sans antialiased">
+
+  <!-- NAVBAR FLOTANTE -->
+  <header class="fixed top-3 inset-x-3 z-40 rounded-2xl bg-ink/90 backdrop-blur border border-white/10 shadow-lg">
+    <nav class="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-3 min-h-[44px]" aria-label="Dominican BarberShop San Martín, ir al inicio">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-azul text-paper">
+          <i data-lucide="scissors" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <span class="font-display text-2xl tracking-wide leading-none">
+          Dominican <span class="text-azul-light">BarberShop</span>
+        </span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-paper/80">
+        <a href="#servicios" class="hover:text-azul-light transition-colors">Servicios</a>
+        <a href="#ubicacion" class="hover:text-azul-light transition-colors">Ubicación</a>
+        <a href="#redes" class="hover:text-azul-light transition-colors">Instagram</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="#" data-wa=""
+           class="hidden sm:inline-flex items-center gap-2 rounded-lg bg-azul hover:bg-blue-800 text-paper min-h-[44px] px-4 text-sm font-semibold transition-colors">
+          <i data-lucide="calendar-check" class="w-4 h-4" aria-hidden="true"></i>
+          Pedir turno
+        </a>
+        <button id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"
+                class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg hover:bg-white/10 transition-colors">
+          <i data-lucide="menu" class="w-6 h-6" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden flex-col gap-1 px-4 pb-4 md:hidden border-t border-white/10">
+      <a href="#servicios" class="flex items-center min-h-[44px] rounded-lg px-3 hover:bg-white/10 transition-colors">Servicios</a>
+      <a href="#ubicacion" class="flex items-center min-h-[44px] rounded-lg px-3 hover:bg-white/10 transition-colors">Ubicación</a>
+      <a href="#redes" class="flex items-center min-h-[44px] rounded-lg px-3 hover:bg-white/10 transition-colors">Instagram</a>
+      <a href="#" data-wa=""
+         class="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-azul hover:bg-blue-800 text-paper min-h-[44px] font-semibold transition-colors">
+        Pedir turno
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1200"
+           alt="Barbero trabajando en Dominican BarberShop San Martín"
+           class="absolute inset-0 w-full h-full object-cover grayscale" width="1200" height="800">
+      <div class="absolute inset-0 bg-gradient-to-b from-ink/75 via-ink/85 to-ink"></div>
+
+      <div class="relative z-10 mx-auto max-w-3xl px-6 pt-28 pb-16 text-center">
+        <p class="uppercase tracking-[0.3em] text-azul-light text-xs sm:text-sm font-semibold mb-6">San Martín · Buenos Aires</p>
+        <h1 class="font-display text-6xl sm:text-8xl leading-none tracking-wide mb-2">
+          Dominican <span class="text-azul-light">BarberShop</span>
+        </h1>
+        <p class="font-display text-2xl sm:text-3xl tracking-widest text-paper/70 mb-8">SAN MARTÍN</p>
+
+        <div class="damero h-6 w-full max-w-md mx-auto mb-8" aria-hidden="true"></div>
+
+        <p class="text-lg sm:text-xl text-paper/80 mb-10 text-balance">
+          Cortes limpios, perfilado preciso y un ambiente de barrio con mucho estilo.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#" data-wa=""
+             class="inline-flex items-center justify-center gap-2 rounded-lg bg-azul hover:bg-blue-800 text-paper min-h-[48px] px-8 font-semibold shadow-lg transition-colors">
+            <i data-lucide="calendar-check" class="w-5 h-5" aria-hidden="true"></i>
+            Pedir turno por WhatsApp
+          </a>
+          <a href="#servicios"
+             class="inline-flex items-center justify-center gap-2 rounded-lg border border-paper/30 hover:border-azul-light hover:text-azul-light min-h-[48px] px-8 font-semibold transition-colors">
+            Ver servicios
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS Y PRECIOS DE REFERENCIA -->
+    <section id="servicios" class="py-24 px-6 bg-paper text-ink">
+      <div class="mx-auto max-w-6xl">
+        <div class="text-center mb-16">
+          <p class="uppercase tracking-[0.3em] text-azul text-xs font-semibold mb-3">Servicios</p>
+          <h2 class="font-display text-5xl sm:text-6xl tracking-wide mb-4">Nuestra carta</h2>
+          <p class="text-ink/60 max-w-xl mx-auto">Precios de referencia. Pedí tu turno y te confirmamos el valor actualizado.</p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <!-- EDITAR precio y duración de cada servicio -->
+          <article class="flex flex-col rounded-2xl bg-white border border-ink/10 p-7 shadow-lg transition-colors hover:border-azul/60">
+            <div class="flex items-center justify-between mb-6">
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-azul text-paper">
+                <i data-lucide="scissors" class="w-6 h-6" aria-hidden="true"></i>
+              </div>
+              <span class="font-display text-3xl text-azul">$8.000</span>
+            </div>
+            <h3 class="font-display text-3xl tracking-wide mb-2">Corte Urbano</h3>
+            <p class="flex items-center gap-2 text-sm text-azul font-semibold mb-4">
+              <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
+              45 min
+            </p>
+            <p class="text-ink/60 text-sm mb-8 flex-grow">Corte a medida con acabado a navaja y lavado.</p>
+            <a href="#" data-wa="Corte Urbano"
+               class="inline-flex items-center justify-center gap-2 rounded-lg bg-azul hover:bg-blue-800 text-paper min-h-[44px] font-semibold transition-colors">
+              <i data-lucide="calendar-check" class="w-4 h-4" aria-hidden="true"></i>
+              Pedir turno
+            </a>
+          </article>
+
+          <article class="flex flex-col rounded-2xl bg-white border border-ink/10 p-7 shadow-lg transition-colors hover:border-azul/60">
+            <div class="flex items-center justify-between mb-6">
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-azul text-paper">
+                <i data-lucide="sparkles" class="w-6 h-6" aria-hidden="true"></i>
+              </div>
+              <span class="font-display text-3xl text-azul">$5.000</span>
+            </div>
+            <h3 class="font-display text-3xl tracking-wide mb-2">Perfilado de Barba</h3>
+            <p class="flex items-center gap-2 text-sm text-azul font-semibold mb-4">
+              <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
+              30 min
+            </p>
+            <p class="text-ink/60 text-sm mb-8 flex-grow">Definición de contornos con navaja y aceite hidratante.</p>
+            <a href="#" data-wa="Perfilado de Barba"
+               class="inline-flex items-center justify-center gap-2 rounded-lg bg-azul hover:bg-blue-800 text-paper min-h-[44px] font-semibold transition-colors">
+              <i data-lucide="calendar-check" class="w-4 h-4" aria-hidden="true"></i>
+              Pedir turno
+            </a>
+          </article>
+
+          <article class="flex flex-col rounded-2xl bg-white border-2 border-azul p-7 shadow-lg transition-colors hover:border-azul">
+            <div class="flex items-center justify-between mb-6">
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-azul text-paper">
+                <i data-lucide="crown" class="w-6 h-6" aria-hidden="true"></i>
+              </div>
+              <span class="font-display text-3xl text-azul">$11.000</span>
+            </div>
+            <h3 class="font-display text-3xl tracking-wide mb-2">Combo Completo</h3>
+            <p class="flex items-center gap-2 text-sm text-azul font-semibold mb-4">
+              <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
+              60 min
+            </p>
+            <p class="text-ink/60 text-sm mb-8 flex-grow">Corte de cabello y servicio de barba completo.</p>
+            <a href="#" data-wa="Combo Completo"
+               class="inline-flex items-center justify-center gap-2 rounded-lg bg-azul hover:bg-blue-800 text-paper min-h-[44px] font-semibold transition-colors">
+              <i data-lucide="calendar-check" class="w-4 h-4" aria-hidden="true"></i>
+              Pedir turno
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIVISOR DAMERO -->
+    <div class="damero h-6 w-full" aria-hidden="true"></div>
+
+    <!-- UBICACIÓN Y HORARIOS -->
+    <section id="ubicacion" class="py-24 px-6">
+      <div class="mx-auto max-w-6xl grid gap-12 md:grid-cols-2 items-center">
+        <div>
+          <p class="uppercase tracking-[0.3em] text-azul-light text-xs font-semibold mb-3">Visitanos</p>
+          <h2 class="font-display text-5xl sm:text-6xl tracking-wide mb-10">Ubicación</h2>
+
+          <ul class="space-y-6 mb-10">
+            <li class="flex gap-4">
+              <div class="flex-shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-xl bg-azul text-paper">
+                <i data-lucide="map-pin" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+              <div>
+                <p class="font-semibold">Dirección</p>
+                <p class="text-paper/60">Int. Alberto M. Campos 1810, San Martín, Buenos Aires</p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <div class="flex-shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-xl bg-azul text-paper">
+                <i data-lucide="clock" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+              <div>
+                <p class="font-semibold">Horarios de atención</p>
+                <!-- EDITAR horarios -->
+                <p class="text-paper/60">Lunes a Sábados de 10:00 a 20:00 hs</p>
+              </div>
+            </li>
+          </ul>
+
+          <a href="https://www.google.com/maps/search/?api=1&query=Int.+Alberto+M.+Campos+1810%2C+San+Mart%C3%ADn%2C+Buenos+Aires"
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-2 rounded-lg bg-azul hover:bg-blue-800 text-paper min-h-[48px] px-6 font-semibold transition-colors">
+            <i data-lucide="navigation" class="w-5 h-5" aria-hidden="true"></i>
+            Cómo llegar en Google Maps
+          </a>
+        </div>
+
+        <div>
+          <iframe
+            title="Mapa de Dominican BarberShop San Martín en Int. Alberto M. Campos 1810"
+            src="https://www.google.com/maps?q=Int.+Alberto+M.+Campos+1810,+San+Mart%C3%ADn,+Buenos+Aires&output=embed"
+            class="w-full h-64 md:h-80 rounded-xl border border-paper/10 shadow-lg"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTAGRAM -->
+    <section id="redes" class="py-20 px-6 bg-ink-soft">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="uppercase tracking-[0.3em] text-azul-light text-xs font-semibold mb-3">Seguinos</p>
+        <h2 class="font-display text-4xl sm:text-5xl tracking-wide mb-10">Seguinos en Instagram</h2>
+        <a href="https://www.instagram.com/dominicanbarbershopsm/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center justify-center gap-2 rounded-lg border border-paper/20 hover:border-azul-light hover:text-azul-light min-h-[48px] px-6 font-semibold transition-colors">
+          <i data-lucide="instagram" class="w-5 h-5" aria-hidden="true"></i>
+          @dominicanbarbershopsm
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-paper/10 py-10 px-6">
+    <div class="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-paper/60">
+      <div class="font-display text-2xl tracking-wide text-paper">Dominican <span class="text-azul-light">BarberShop</span></div>
+      <p>&copy; <span id="year"></span> Dominican BarberShop San Martín · San Martín, Buenos Aires</p>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a href="#" data-wa="" aria-label="Chatear por WhatsApp"
+     class="fixed bottom-4 right-4 z-50 inline-flex items-center justify-center w-14 h-14 rounded-full bg-green-600 hover:bg-green-700 text-white shadow-lg transition-transform hover:scale-105">
+    <i data-lucide="message-circle" class="w-7 h-7" aria-hidden="true"></i>
+  </a>
+
+  <script>
+    (function () {
+      // CONFIGURACIÓN: reemplazá el número por el de WhatsApp del local (código de país + área + número, sin espacios ni guiones)
+      var CONFIG = {
+        numero: '5491133799495',
+        nombre: 'Dominican BarberShop San Martín'
+      };
+
+      function urlWhatsApp(servicio) {
+        var msg = 'Hola ' + CONFIG.nombre + '! Quiero pedir turno' + (servicio ? ' para ' + servicio : '') + '.';
+        return 'https://wa.me/' + CONFIG.numero + '?text=' + encodeURIComponent(msg);
+      }
+
+      document.querySelectorAll('[data-wa]').forEach(function (el) {
+        el.href = urlWhatsApp(el.getAttribute('data-wa'));
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+      });
+
+      var toggle = document.getElementById('menu-toggle');
+      var menu = document.getElementById('mobile-menu');
+      toggle.addEventListener('click', function () {
+        var oculto = menu.classList.toggle('hidden');
+        menu.classList.toggle('flex', !oculto);
+        toggle.setAttribute('aria-expanded', String(!oculto));
+      });
+      menu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          menu.classList.add('hidden');
+          menu.classList.remove('flex');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      document.addEventListener('DOMContentLoaded', function () {
+        if (window.lucide) lucide.createIcons();
+      });
+      if (window.lucide) lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>

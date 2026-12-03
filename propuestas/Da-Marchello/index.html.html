@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Da Marchello Ristorante | Cocina Italiana y Pastas Caseras en San Martín</title>
+  <meta name="description" content="Da Marchello Ristorante: cocina italiana tradicional y pastas caseras en San Martín. Reservá tu mesa por WhatsApp. 4.5★ con más de 1.400 reseñas en Google.">
+  <meta name="theme-color" content="#2a080c">
+  <meta property="og:title" content="Da Marchello Ristorante | San Martín">
+  <meta property="og:description" content="La verdadera tradición de la cocina italiana en San Martín.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bordo: { DEFAULT: '#2a080c', 900: '#1a0508', 800: '#2a080c', 700: '#3d0f16' },
+            oro: { DEFAULT: '#d97706', light: '#f2b35a' },
+            crema: '#f5ead6'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    html { scroll-behavior: auto; scroll-padding-top: 6rem; }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+    .text-balance { text-wrap: balance; }
+  </style>
+</head>
+
+<body class="bg-bordo-800 font-sans text-crema antialiased">
+
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-oro focus:px-4 focus:py-2 focus:text-bordo-800">Saltar al contenido</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-oro/20 bg-bordo-800/90 backdrop-blur-md">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6" aria-label="Navegación principal">
+      <a href="#inicio" class="flex flex-col leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro rounded-md">
+        <span class="font-serif text-2xl font-bold text-crema">Da <span class="italic text-oro">Marchello</span></span>
+        <span class="mt-1 text-[0.6rem] uppercase tracking-[0.35em] text-oro-light">Ristorante</span>
+      </a>
+
+      <ul class="hidden items-center gap-8 text-sm md:flex">
+        <li><a href="#menu" class="text-crema/80 transition-colors hover:text-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro rounded-md px-1">Menú</a></li>
+        <li><a href="#reservas" class="text-crema/80 transition-colors hover:text-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro rounded-md px-1">Reservas</a></li>
+        <li><a href="#opiniones" class="text-crema/80 transition-colors hover:text-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro rounded-md px-1">Opiniones</a></li>
+        <li><a href="#ubicacion" class="text-crema/80 transition-colors hover:text-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro rounded-md px-1">Ubicación</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Da+Marchello+Ristorante+San+Martin" target="_blank" rel="noopener"
+           class="hidden items-center gap-2 rounded-full border border-oro/40 bg-bordo-700/60 px-3 py-1.5 text-xs transition-colors hover:border-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro sm:inline-flex"
+           aria-label="Calificación 4.5 estrellas con más de 1.400 opiniones en Google Maps">
+          <i data-lucide="star" class="h-3.5 w-3.5 fill-oro text-oro" aria-hidden="true"></i>
+          <span class="font-semibold">4.5</span>
+          <span class="text-crema/70">(1.400+ opiniones)</span>
+        </a>
+        <a href="#menu" class="rounded-full bg-oro px-4 py-2 text-sm font-semibold text-bordo-800 transition-colors hover:bg-oro-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro focus-visible:ring-offset-2 focus-visible:ring-offset-bordo-800">Menú</a>
+        <button type="button" id="menuToggle" aria-expanded="false" aria-controls="menuMovil" aria-label="Abrir menú de navegación"
+                class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-oro/30 transition-colors hover:border-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro md:hidden">
+          <i data-lucide="menu" class="h-5 w-5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div id="menuMovil" class="hidden border-t border-oro/20 bg-bordo-800 md:hidden">
+      <ul class="flex flex-col px-4 py-3 text-sm">
+        <li><a href="#menu" class="block rounded-lg px-3 py-3 text-crema/85 hover:bg-bordo-700 hover:text-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro">Menú</a></li>
+        <li><a href="#reservas" class="block rounded-lg px-3 py-3 text-crema/85 hover:bg-bordo-700 hover:text-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro">Reservas</a></li>
+        <li><a href="#opiniones" class="block rounded-lg px-3 py-3 text-crema/85 hover:bg-bordo-700 hover:text-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro">Opiniones</a></li>
+        <li><a href="#ubicacion" class="block rounded-lg px-3 py-3 text-crema/85 hover:bg-bordo-700 hover:text-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro">Ubicación</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/541147133844?text=Hola!%20Quiero%20hacer%20una%20consulta%20en%20Da%20Marchello."
+     target="_blank" rel="noopener"
+     aria-label="Escribinos por WhatsApp"
+     class="fixed bottom-5 right-5 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-black/40 transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366]/50">
+    <svg viewBox="0 0 24 24" class="h-7 w-7 fill-current" aria-hidden="true" focusable="false">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.15h-.01a8.22 8.22 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.25 8.23zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.75.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/>
+    </svg>
+  </a>
+
+  <main id="contenido">
+
+    <!-- ================= HERO ================= -->
+    <section id="inicio" class="relative isolate flex min-h-[92vh] items-center overflow-hidden pt-24">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&amp;w=1200"
+           alt="Ambiente cálido de un restaurante italiano con mesas servidas"
+           width="1200" height="800" fetchpriority="high"
+           class="absolute inset-0 -z-10 h-full w-full object-cover">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-bordo-900/85 via-bordo-800/80 to-bordo-800" aria-hidden="true"></div>
+
+      <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div class="max-w-3xl">
+          <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-oro/40 bg-bordo-900/40 px-4 py-1.5 text-xs uppercase tracking-[0.25em] text-oro-light">
+            <i data-lucide="chef-hat" class="h-4 w-4" aria-hidden="true"></i>
+            Pastas caseras desde siempre
+          </p>
+          <h1 class="font-serif text-4xl font-bold leading-tight text-crema sm:text-5xl lg:text-6xl text-balance">
+            La verdadera tradición de la cocina italiana en <span class="italic text-oro">San Martín</span>
+          </h1>
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-crema/80 sm:text-lg">
+            Recetas de familia, pastas hechas a mano cada día y una carta pensada para compartir. Te esperamos en nuestra mesa.
+          </p>
+
+          <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+            <a href="#menu"
+               class="inline-flex items-center justify-center gap-2 rounded-full bg-oro px-7 py-3.5 font-semibold text-bordo-800 transition-colors hover:bg-oro-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro focus-visible:ring-offset-2 focus-visible:ring-offset-bordo-800">
+              <i data-lucide="utensils" class="h-5 w-5" aria-hidden="true"></i>
+              Ver Carta
+            </a>
+            <a href="#reservas"
+               class="inline-flex items-center justify-center gap-2 rounded-full border border-crema/40 px-7 py-3.5 font-semibold text-crema transition-colors hover:border-oro hover:text-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro focus-visible:ring-offset-2 focus-visible:ring-offset-bordo-800">
+              <i data-lucide="calendar-days" class="h-5 w-5" aria-hidden="true"></i>
+              Reservar Mesa
+            </a>
+          </div>
+
+          <div class="mt-10 flex flex-wrap items-center gap-6 text-sm text-crema/75">
+            <span class="inline-flex items-center gap-2">
+              <i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i>
+              4.5 en Google · 1.400+ reseñas
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <i data-lucide="map-pin" class="h-4 w-4 text-oro" aria-hidden="true"></i>
+              Oscar Salguero 2117, San Martín
+            </span>
+            <span id="estadoAbierto" class="inline-flex items-center gap-2" aria-live="polite">
+              <span class="h-2 w-2 rounded-full bg-crema/40" aria-hidden="true"></span>
+              Verificando horario…
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MENÚ ================= -->
+    <section id="menu" class="scroll-mt-24 bg-bordo-800 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <header class="mx-auto max-w-2xl text-center">
+          <p class="text-xs uppercase tracking-[0.3em] text-oro-light">Nuestra carta</p>
+          <h2 class="mt-3 font-serif text-3xl font-bold text-crema sm:text-4xl text-balance">Sabores que cuentan una historia</h2>
+          <p class="mt-4 text-crema/70">Elegí tus platos, sumalos a tu orden o consultá directamente por WhatsApp.</p>
+        </header>
+
+        <!-- Pestañas -->
+        <div class="mt-12 overflow-x-auto pb-2">
+          <div role="tablist" aria-label="Categorías del menú" class="flex min-w-max justify-start gap-2 sm:justify-center">
+            <button role="tab" type="button" id="tab-antipasti" aria-selected="true" aria-controls="panel-menu" data-cat="antipasti"
+                    class="tab-btn rounded-full border border-oro/40 px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro">Antipasti</button>
+            <button role="tab" type="button" id="tab-pastas" aria-selected="false" aria-controls="panel-menu" data-cat="pastas" tabindex="-1"
+                    class="tab-btn rounded-full border border-oro/40 px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro">Pastas Caseras</button>
+            <button role="tab" type="button" id="tab-carnes" aria-selected="false" aria-controls="panel-menu" data-cat="carnes" tabindex="-1"
+                    class="tab-btn rounded-full border border-oro/40 px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro">Carnes &amp; Especialidades</button>
+            <button role="tab" type="button" id="tab-postres" aria-selected="false" aria-controls="panel-menu" data-cat="postres" tabindex="-1"
+                    class="tab-btn rounded-full border border-oro/40 px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro">Postres Tradicionales</button>
+            <button role="tab" type="button" id="tab-vinos" aria-selected="false" aria-controls="panel-menu" data-cat="vinos" tabindex="-1"
+                    class="tab-btn rounded-full border border-oro/40 px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro">Vinos &amp; Bebidas</button>
+          </div>
+        </div>
+
+        <!-- Grilla de platos -->
+        <div id="panel-menu" role="tabpanel" aria-labelledby="tab-antipasti" class="mt-10">
+          <div id="gridMenu" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+          <p class="mt-8 text-center text-xs text-crema/50">Precios referenciales en pesos argentinos. Consultá disponibilidad y opciones vegetarianas o sin TACC en el local.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESERVAS ================= -->
+    <section id="reservas" class="scroll-mt-24 bg-bordo-700/40 py-20 sm:py-28">
+      <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center">
+        <div>
+          <p class="text-xs uppercase tracking-[0.3em] text-oro-light">Reservas</p>
+          <h2 class="mt-3 font-serif text-3xl font-bold text-crema sm:text-4xl text-balance">Reservá tu mesa en un minuto</h2>
+          <p class="mt-4 max-w-md text-crema/70">Completá el formulario y te llegará un mensaje listo para enviar por WhatsApp. Confirmamos tu lugar a la brevedad.</p>
+          <ul class="mt-8 space-y-4 text-sm text-crema/80">
+            <li class="flex items-start gap-3">
+              <i data-lucide="clock" class="mt-0.5 h-5 w-5 shrink-0 text-oro" aria-hidden="true"></i>
+              <span>Almuerzo de 12:00 a 15:30 hs · Cena de 20:00 a 00:00 hs</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="users" class="mt-0.5 h-5 w-5 shrink-0 text-oro" aria-hidden="true"></i>
+              <span>Para grupos de 8 o más personas, escribinos con anticipación.</span>
+            </li>
+          </ul>
+        </div>
+
+        <form id="reservaForm" novalidate class="rounded-3xl border border-oro/20 bg-bordo-800 p-6 shadow-2xl shadow-black/40 sm:p-8">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div class="sm:col-span-1">
+              <label for="personas" class="mb-2 block text-sm font-medium">Cantidad de personas</label>
+              <select id="personas" name="personas" class="w-full rounded-xl border border-oro/30 bg-bordo-700 px-4 py-3 text-crema transition-colors focus:border-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro" style="color-scheme: dark;">
+                <option value="">Seleccioná…</option>
+                <option>1</option><option>2</option><option>3</option><option>4</option>
+                <option>5</option><option>6</option><option>7</option><option>8</option>
+                <option value="9+">9 o más</option>
+              </select>
+              <p id="err-personas" class="mt-2 hidden text-sm text-red-300" aria-live="polite">Indicá la cantidad de personas.</p>
+            </div>
+
+            <div>
+              <label for="fecha" class="mb-2 block text-sm font-medium">Fecha</label>
+              <input id="fecha" name="fecha" type="date" autocomplete="off"
+                     class="w-full rounded-xl border border-oro/30 bg-bordo-700 px-4 py-3 text-crema transition-colors focus:border-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro" style="color-scheme: dark;">
+              <p id="err-fecha" class="mt-2 hidden text-sm text-red-300" aria-live="polite">Elegí una fecha válida.</p>
+            </div>
+
+            <div>
+              <label for="turno" class="mb-2 block text-sm font-medium">Turno</label>
+              <select id="turno" name="turno" class="w-full rounded-xl border border-oro/30 bg-bordo-700 px-4 py-3 text-crema transition-colors focus:border-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro" style="color-scheme: dark;">
+                <option value="Almuerzo">Almuerzo (12:00 a 15:30 hs)</option>
+                <option value="Cena" selected>Cena (20:00 a 00:00 hs)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="nombre" class="mb-2 block text-sm font-medium">Nombre</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej: María Gómez…"
+                     class="w-full rounded-xl border border-oro/30 bg-bordo-700 px-4 py-3 text-crema placeholder:text-crema/40 transition-colors focus:border-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro">
+              <p id="err-nombre" class="mt-2 hidden text-sm text-red-300" aria-live="polite">Ingresá un nombre para la reserva.</p>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="comentarios" class="mb-2 block text-sm font-medium">Comentarios <span class="text-crema/50">(opcional)</span></label>
+              <textarea id="comentarios" name="comentarios" rows="2" placeholder="Ej: Celebramos un cumpleaños, mesa cerca de la ventana…"
+                        class="w-full resize-none rounded-xl border border-oro/30 bg-bordo-700 px-4 py-3 text-crema placeholder:text-crema/40 transition-colors focus:border-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro"></textarea>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-xl border border-dashed border-oro/30 bg-bordo-900/50 p-4">
+            <p class="text-xs uppercase tracking-widest text-oro-light">Vista previa del mensaje</p>
+            <p id="previewReserva" class="mt-2 whitespace-pre-line text-sm leading-relaxed text-crema/80" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" id="btnReserva"
+                  class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 font-semibold text-white transition-colors hover:bg-[#1ebe5b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 focus-visible:ring-offset-bordo-800">
+            <i data-lucide="message-circle" class="h-5 w-5" aria-hidden="true"></i>
+            Enviar reserva por WhatsApp
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= PRUEBA SOCIAL ================= -->
+    <section id="opiniones" class="scroll-mt-24 bg-bordo-800 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <header class="mx-auto max-w-2xl text-center">
+          <p class="text-xs uppercase tracking-[0.3em] text-oro-light">Opiniones</p>
+          <h2 class="mt-3 font-serif text-3xl font-bold text-crema sm:text-4xl text-balance">Lo que dicen nuestros comensales</h2>
+          <p class="mt-4 inline-flex items-center gap-2 text-crema/75">
+            <i data-lucide="star" class="h-5 w-5 fill-oro text-oro" aria-hidden="true"></i>
+            <span class="font-semibold text-crema">4.5</span> promedio en Google · más de 1.400 reseñas
+          </p>
+        </header>
+
+        <div class="mt-14 grid gap-6 md:grid-cols-3">
+          <!-- TODO: reemplazar por reseñas reales copiadas de Google Maps (con autorización o citando la fuente). -->
+          <article class="flex flex-col rounded-2xl border border-oro/20 bg-bordo-700/40 p-7 transition-colors hover:border-oro/50">
+            <div class="flex gap-1" role="img" aria-label="5 de 5 estrellas">
+              <i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i>
+            </div>
+            <p class="mt-5 flex-1 font-serif text-lg italic leading-relaxed text-crema/90">“Las pastas son como las de la nonna: el ragú se nota cocido horas. Un lugar que vale cada peso.”</p>
+            <footer class="mt-6 text-sm">
+              <span class="block font-semibold text-crema">Reseña de Google</span>
+              <span class="text-crema/55">Pastas caseras</span>
+            </footer>
+          </article>
+
+          <article class="flex flex-col rounded-2xl border border-oro/20 bg-bordo-700/40 p-7 transition-colors hover:border-oro/50">
+            <div class="flex gap-1" role="img" aria-label="5 de 5 estrellas">
+              <i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i>
+            </div>
+            <p class="mt-5 flex-1 font-serif text-lg italic leading-relaxed text-crema/90">“Nos atendieron con una calidez enorme. Nos recomendaron el vino perfecto y el postre fue una locura.”</p>
+            <footer class="mt-6 text-sm">
+              <span class="block font-semibold text-crema">Reseña de Google</span>
+              <span class="text-crema/55">Atención</span>
+            </footer>
+          </article>
+
+          <article class="flex flex-col rounded-2xl border border-oro/20 bg-bordo-700/40 p-7 transition-colors hover:border-oro/50">
+            <div class="flex gap-1" role="img" aria-label="4 de 5 estrellas">
+              <i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 text-oro/40" aria-hidden="true"></i>
+            </div>
+            <p class="mt-5 flex-1 font-serif text-lg italic leading-relaxed text-crema/90">“Ambiente acogedor para ir en pareja o en familia. Los ravioles de ricota son de los mejores de la zona.”</p>
+            <footer class="mt-6 text-sm">
+              <span class="block font-semibold text-crema">Reseña de Google</span>
+              <span class="text-crema/55">Ambiente</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= UBICACIÓN Y CONTACTO ================= -->
+    <section id="ubicacion" class="scroll-mt-24 bg-bordo-700/40 py-20 sm:py-28">
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-5">
+        <div class="lg:col-span-2">
+          <p class="text-xs uppercase tracking-[0.3em] text-oro-light">Ubicación</p>
+          <h2 class="mt-3 font-serif text-3xl font-bold text-crema sm:text-4xl text-balance">Te esperamos en San Martín</h2>
+
+          <ul class="mt-8 space-y-6 text-sm">
+            <li class="flex items-start gap-4">
+              <i data-lucide="map-pin" class="mt-0.5 h-5 w-5 shrink-0 text-oro" aria-hidden="true"></i>
+              <div>
+                <p class="font-semibold text-crema">Dirección</p>
+                <p class="text-crema/70">Oscar Salguero 2117, San Martín</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <i data-lucide="clock" class="mt-0.5 h-5 w-5 shrink-0 text-oro" aria-hidden="true"></i>
+              <div>
+                <p class="font-semibold text-crema">Horarios</p>
+                <p class="text-crema/70">Martes a Domingos</p>
+                <p class="text-crema/70">Almuerzo: 12:00 a 15:30 hs</p>
+                <p class="text-crema/70">Cena: 20:00 a 00:00 hs</p>
+                <p class="text-crema/50">Lunes cerrado</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <i data-lucide="phone" class="mt-0.5 h-5 w-5 shrink-0 text-oro" aria-hidden="true"></i>
+              <div>
+                <p class="font-semibold text-crema">Teléfono / WhatsApp</p>
+                <a href="tel:+541147133844" class="text-crema/70 transition-colors hover:text-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro rounded-md">+54 11 4713-3844</a>
+              </div>
+            </li>
+          </ul>
+
+          <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Da+Marchello+Ristorante+San+Martin" target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-2 rounded-full bg-oro px-6 py-3 font-semibold text-bordo-800 transition-colors hover:bg-oro-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro focus-visible:ring-offset-2 focus-visible:ring-offset-bordo-800">
+              <i data-lucide="navigation" class="h-5 w-5" aria-hidden="true"></i>
+              Cómo llegar
+            </a>
+            <a href="https://wa.me/541147133844?text=Hola!%20Quiero%20consultar%20por%20una%20reserva%20en%20Da%20Marchello."
+               target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-2 rounded-full border border-crema/40 px-6 py-3 font-semibold text-crema transition-colors hover:border-oro hover:text-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro focus-visible:ring-offset-2 focus-visible:ring-offset-bordo-800">
+              <i data-lucide="message-circle" class="h-5 w-5" aria-hidden="true"></i>
+              Escribinos
+            </a>
+          </div>
+        </div>
+
+        <div class="overflow-hidden rounded-3xl border border-oro/20 shadow-2xl shadow-black/40 lg:col-span-3">
+          <iframe
+            title="Mapa de ubicación de Da Marchello Ristorante en San Martín"
+            src="https://www.google.com/maps?q=Da+Marchello+Ristorante+San+Martin&amp;output=embed"
+            width="100%" height="460" style="border:0;" allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="block h-[460px] w-full"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-oro/20 bg-bordo-900 py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-sm text-crema/60 sm:flex-row sm:px-6">
+      <p class="font-serif text-lg text-crema">Da <span class="italic text-oro">Marchello</span> Ristorante</p>
+      <p>© <span id="anio"></span> Da Marchello Ristorante · Oscar Salguero 2117, San Martín</p>
+    </div>
+  </footer>
+
+  <!-- ================= ORDEN FLOTANTE ================= -->
+  <div id="barraOrden" class="fixed bottom-5 left-4 right-24 z-40 hidden sm:left-6 sm:right-auto sm:w-[22rem]">
+    <div class="overflow-hidden rounded-2xl border border-oro/40 bg-bordo-900/95 shadow-2xl shadow-black/50 backdrop-blur">
+      <button type="button" id="btnVerOrden" aria-expanded="false" aria-controls="detalleOrden"
+              class="flex w-full items-center justify-between gap-3 px-5 py-4 text-left transition-colors hover:bg-bordo-700/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-oro">
+        <span class="flex items-center gap-3">
+          <i data-lucide="shopping-bag" class="h-5 w-5 text-oro" aria-hidden="true"></i>
+          <span class="font-semibold">Tu orden · <span id="cantOrden">0</span> <span id="textoPlatos">platos</span></span>
+        </span>
+        <span class="font-semibold text-oro tabular-nums" id="totalOrden">$0</span>
+      </button>
+
+      <div id="detalleOrden" class="hidden border-t border-oro/20 px-5 py-4">
+        <ul id="listaOrden" class="max-h-56 space-y-3 overflow-y-auto text-sm"></ul>
+        <div class="mt-4 flex gap-3">
+          <button type="button" id="btnVaciar"
+                  class="inline-flex items-center gap-2 rounded-full border border-crema/30 px-4 py-2.5 text-sm transition-colors hover:border-red-300 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro">
+            <i data-lucide="trash-2" class="h-4 w-4" aria-hidden="true"></i>
+            Vaciar
+          </button>
+          <button type="button" id="btnEnviarOrden"
+                  class="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1ebe5b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]">
+            <i data-lucide="message-circle" class="h-4 w-4" aria-hidden="true"></i>
+            Enviar pedido
+          </button>
+        </div>
+        <p class="mt-3 text-xs text-crema/50">Los precios son referenciales y se confirman en el local.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ---------- Utilidades ---------- */
+    const WA_NUMERO = '541147133844';
+    const fmtPrecio = n => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(n);
+    const waLink = texto => `https://wa.me/${WA_NUMERO}?text=${encodeURIComponent(texto)}`;
+
+    /* ---------- Datos del menú (precios simulados) ---------- */
+    const MENU = {
+      antipasti: [
+        { id: 'a1', nombre: 'Bruschette al Pomodoro', descripcion: 'Pan de campo tostado con tomate perita, albahaca fresca y aceite de oliva extra virgen.', estrellas: ['Tomate perita', 'Albahaca'], precio: 7500 },
+        { id: 'a2', nombre: 'Burrata con Tomates Confitados', descripcion: 'Burrata cremosa sobre tomates cherry confitados, pesto de albahaca y pan crocante.', estrellas: ['Burrata', 'Pesto'], precio: 14500 },
+        { id: 'a3', nombre: 'Tagliere della Casa', descripcion: 'Selección de embutidos italianos, quesos añejos, aceitunas y grissini artesanales.', estrellas: ['Salumi', 'Pecorino'], precio: 18900 },
+        { id: 'a4', nombre: 'Carpaccio di Manzo', descripcion: 'Finas láminas de lomo, rúcula, parmesano en escamas y alcaparras.', estrellas: ['Lomo', 'Parmesano'], precio: 13900 }
+      ],
+      pastas: [
+        { id: 'p1', nombre: 'Ravioles de Ricota y Espinaca', descripcion: 'Rellenos a mano cada mañana, con salsa de manteca y salvia dorada.', estrellas: ['Ricota', 'Salvia'], precio: 12800 },
+        { id: 'p2', nombre: 'Tagliatelle al Ragú Bolognese', descripcion: 'Ragú de carne cocido a fuego lento durante horas, con vino tinto y un toque de nuez moscada.', estrellas: ['Ragú', 'Tagliatelle'], precio: 13500 },
+        { id: 'p3', nombre: 'Gnocchi de Papa al Pesto', descripcion: 'Gnocchi de elaboración propia con pesto genovés y piñones tostados.', estrellas: ['Gnocchi', 'Pesto genovés'], precio: 12200 },
+        { id: 'p4', nombre: 'Lasagna della Nonna', descripcion: 'Capas de pasta fresca, bechamel casera, ragú y mozzarella gratinada.', estrellas: ['Bechamel', 'Ragú'], precio: 14200 },
+        { id: 'p5', nombre: 'Spaghetti alla Carbonara', descripcion: 'Guanciale crocante, yema, pecorino romano y pimienta negra recién molida.', estrellas: ['Guanciale', 'Pecorino'], precio: 13200 }
+      ],
+      carnes: [
+        { id: 'c1', nombre: 'Bife de Chorizo al Malbec', descripcion: 'Corte jugoso a la parrilla con reducción de Malbec y papas rústicas.', estrellas: ['Bife de chorizo', 'Malbec'], precio: 19800 },
+        { id: 'c2', nombre: 'Osobuco alla Milanese', descripcion: 'Osobuco braseado con risotto a la milanesa y gremolata de limón.', estrellas: ['Osobuco', 'Risotto'], precio: 21500 },
+        { id: 'c3', nombre: 'Pollo alla Cacciatora', descripcion: 'Pollo de corral en salsa de tomate, aceitunas, hierbas aromáticas y polenta cremosa.', estrellas: ['Pollo', 'Polenta'], precio: 16800 },
+        { id: 'c4', nombre: 'Pescado del Día al Limone', descripcion: 'Filete de pescado a la plancha con manteca, limón y vegetales salteados.', estrellas: ['Pescado', 'Limón'], precio: 18500 }
+      ],
+      postres: [
+        { id: 'd1', nombre: 'Tiramisú de la Casa', descripcion: 'Bizcochos embebidos en café espresso, mascarpone y cacao amargo.', estrellas: ['Mascarpone', 'Espresso'], precio: 7800 },
+        { id: 'd2', nombre: 'Panna Cotta a los Frutos Rojos', descripcion: 'Crema de vainilla cocida suavemente con coulis de frutos rojos.', estrellas: ['Vainilla', 'Frutos rojos'], precio: 6900 },
+        { id: 'd3', nombre: 'Cannoli Siciliani', descripcion: 'Tubos crocantes rellenos de ricota dulce, pistachos y frutas confitadas.', estrellas: ['Ricota', 'Pistacho'], precio: 7200 },
+        { id: 'd4', nombre: 'Affogato al Espresso', descripcion: 'Helado de crema artesanal bañado en espresso recién extraído.', estrellas: ['Helado artesanal', 'Espresso'], precio: 6500 }
+      ],
+      vinos: [
+        { id: 'v1', nombre: 'Malbec Reserva (copa)', descripcion: 'Malbec de Mendoza con notas de ciruela madura y roble suave.', estrellas: ['Malbec', 'Mendoza'], precio: 5500 },
+        { id: 'v2', nombre: 'Chianti Classico (botella)', descripcion: 'Vino toscano de cuerpo medio, con aromas a cereza y hierbas.', estrellas: ['Sangiovese', 'Toscana'], precio: 28500 },
+        { id: 'v3', nombre: 'Lambrusco Frizzante (copa)', descripcion: 'Espumante tinto ligero y fresco, ideal para acompañar pastas.', estrellas: ['Lambrusco', 'Frizzante'], precio: 4800 },
+        { id: 'v4', nombre: 'Espresso Doppio', descripcion: 'Café italiano de tueste intenso, servido con azúcar.', estrellas: ['Café de especialidad'], precio: 3200 }
+      ]
+    };
+
+    const TODOS = Object.values(MENU).flat();
+    const ITEM = Object.fromEntries(TODOS.map(i => [i.id, i]));
+    const CAT_LABEL = { antipasti: 'Antipasti', pastas: 'Pastas Caseras', carnes: 'Carnes & Especialidades', postres: 'Postres Tradicionales', vinos: 'Vinos & Bebidas' };
+
+    /* ---------- Render del menú ---------- */
+    const gridMenu = document.getElementById('gridMenu');
+    const panelMenu = document.getElementById('panel-menu');
+
+    function tarjetaHTML(item) {
+      return `
+        <article class="flex flex-col rounded-2xl border border-oro/20 bg-bordo-700/40 p-6 transition-colors hover:border-oro/50">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="font-serif text-xl font-bold leading-snug text-crema">${item.nombre}</h3>
+            <span class="shrink-0 font-semibold text-oro tabular-nums">${fmtPrecio(item.precio)}</span>
+          </div>
+          <p class="mt-3 flex-1 text-sm leading-relaxed text-crema/70">${item.descripcion}</p>
+          <ul class="mt-5 flex flex-wrap gap-2" aria-label="Ingredientes estrella">
+            ${item.estrellas.map(e => `<li class="rounded-full border border-oro/30 px-3 py-1 text-xs text-oro-light">${e}</li>`).join('')}
+          </ul>
+          <div class="mt-6 flex gap-3">
+            <button type="button" data-add="${item.id}" aria-label="Agregar ${item.nombre} a la orden"
+                    class="flex flex-1 items-center justify-center gap-2 rounded-full bg-oro px-4 py-2.5 text-sm font-semibold text-bordo-800 transition-colors hover:bg-oro-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro focus-visible:ring-offset-2 focus-visible:ring-offset-bordo-700">
+              <i data-lucide="plus" class="h-4 w-4" aria-hidden="true"></i>
+              Agregar a la orden
+            </button>
+            <a href="${waLink(`Hola! Quisiera consultar por el plato: ${item.nombre}`)}" target="_blank" rel="noopener"
+               aria-label="Consultar ${item.nombre} por WhatsApp"
+               class="inline-flex items-center justify-center gap-2 rounded-full border border-crema/30 px-4 py-2.5 text-sm transition-colors hover:border-oro hover:text-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro">
+              <i data-lucide="message-circle" class="h-4 w-4" aria-hidden="true"></i>
+              <span class="sr-only sm:not-sr-only">Consultar</span>
+            </a>
+          </div>
+        </article>`;
+    }
+
+    function renderMenu(cat) {
+      gridMenu.innerHTML = MENU[cat].map(tarjetaHTML).join('');
+      panelMenu.setAttribute('aria-labelledby', `tab-${cat === 'antipasti' ? 'antipasti' : cat}`);
+      lucide.createIcons();
+    }
+
+    /* ---------- Pestañas accesibles (flechas + Home/End) ---------- */
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+
+    function activarTab(tab) {
+      tabs.forEach(t => {
+        const activa = t === tab;
+        t.setAttribute('aria-selected', String(activa));
+        t.tabIndex = activa ? 0 : -1;
+        t.classList.toggle('bg-oro', activa);
+        t.classList.toggle('text-bordo-800', activa);
+        t.classList.toggle('font-semibold', activa);
+        t.classList.toggle('border-oro', activa);
+        t.classList.toggle('text-crema', !activa);
+        t.classList.toggle('hover:border-oro', !activa);
+      });
+      renderMenu(tab.dataset.cat);
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activarTab(tab));
+      tab.addEventListener('keydown', e => {
+        let nuevo = null;
+        if (e.key === 'ArrowRight') nuevo = tabs[(idx + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') nuevo = tabs[(idx - 1 + tabs.length) % tabs.length];
+        if (e.key === 'Home') nuevo = tabs[0];
+        if (e.key === 'End') nuevo = tabs[tabs.length - 1];
+        if (nuevo) { e.preventDefault(); nuevo.focus(); activarTab(nuevo); }
+      });
+    });
+
+    // Delegación para agregar platos
+    gridMenu.addEventListener('click', e => {
+      const btn = e.target.closest('[data-add]');
+      if (!btn) return;
+      agregarOrden(btn.dataset.add);
+    });
+
+    /* ---------- Orden ---------- */
+    const orden = {}; // { id: cantidad }
+    const barra = document.getElementById('barraOrden');
+    const detalle = document.getElementById('detalleOrden');
+    const btnVerOrden = document.getElementById('btnVerOrden');
+    const listaOrden = document.getElementById('listaOrden');
+
+    function agregarOrden(id) {
+      orden[id] = (orden[id] || 0) + 1;
+      actualizarOrden();
+    }
+
+    function quitarOrden(id) {
+      if (!orden[id]) return;
+      orden[id]--;
+      if (orden[id] === 0) delete orden[id];
+      actualizarOrden();
+    }
+
+    function actualizarOrden() {
+      const ids = Object.keys(orden);
+      const cantidad = ids.reduce((s, id) => s + orden[id], 0);
+      const total = ids.reduce((s, id) => s + orden[id] * ITEM[id].precio, 0);
+
+      barra.classList.toggle('hidden', cantidad === 0);
+      document.getElementById('cantOrden').textContent = cantidad;
+      document.getElementById('textoPlatos').textContent = cantidad === 1 ? 'plato' : 'platos';
+      document.getElementById('totalOrden').textContent = fmtPrecio(total);
+
+      listaOrden.innerHTML = ids.map(id => `
+        <li class="flex items-center justify-between gap-3">
+          <span class="min-w-0 flex-1 truncate">${orden[id]} × ${ITEM[id].nombre}</span>
+          <span class="flex shrink-0 items-center gap-1">
+            <button type="button" data-quitar="${id}" aria-label="Quitar uno de ${ITEM[id].nombre}"
+                    class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-oro/40 transition-colors hover:border-oro hover:text-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro">
+              <i data-lucide="minus" class="h-3.5 w-3.5" aria-hidden="true"></i>
+            </button>
+            <button type="button" data-sumar="${id}" aria-label="Agregar uno más de ${ITEM[id].nombre}"
+                    class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-oro/40 transition-colors hover:border-oro hover:text-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro">
+              <i data-lucide="plus" class="h-3.5 w-3.5" aria-hidden="true"></i>
+            </button>
+          </span>
+        </li>`).join('');
+
+      lucide.createIcons();
+    }
+
+    listaOrden.addEventListener('click', e => {
+      const sumar = e.target.closest('[data-sumar]');
+      const quitar = e.target.closest('[data-quitar]');
+      if (sumar) agregarOrden(sumar.dataset.sumar);
+      if (quitar) quitarOrden(quitar.dataset.quitar);
+    });
+
+    btnVerOrden.addEventListener('click', () => {
+      const abierto = btnVerOrden.getAttribute('aria-expanded') === 'true';
+      btnVerOrden.setAttribute('aria-expanded', String(!abierto));
+      detalle.classList.toggle('hidden', abierto);
+    });
+
+    document.getElementById('btnVaciar').addEventListener('click', () => {
+      Object.keys(orden).forEach(k => delete orden[k]);
+      actualizarOrden();
+      detalle.classList.add('hidden');
+      btnVerOrden.setAttribute('aria-expanded', 'false');
+    });
+
+    document.getElementById('btnEnviarOrden').addEventListener('click', () => {
+      const lineas = Object.keys(orden).map(id => `- ${orden[id]}x ${ITEM[id].nombre} (${fmtPrecio(ITEM[id].precio)})`);
+      const total = Object.keys(orden).reduce((s, id) => s + orden[id] * ITEM[id].precio, 0);
+      const texto = `Hola! Quisiera hacer el siguiente pedido:\n${lineas.join('\n')}\nTotal referencial: ${fmtPrecio(total)}`;
+      window.open(waLink(texto), '_blank', 'noopener');
+    });
+
+    /* ---------- Reserva ---------- */
+    const form = document.getElementById('reservaForm');
+    const campos = {
+      personas: document.getElementById('personas'),
+      fecha: document.getElementById('fecha'),
+      turno: document.getElementById('turno'),
+      nombre: document.getElementById('nombre'),
+      comentarios: document.getElementById('comentarios')
+    };
+    const preview = document.getElementById('previewReserva');
+
+    // Fecha mínima: hoy en horario de Buenos Aires
+    const hoyAR = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date());
+    campos.fecha.min = hoyAR;
+
+    function formatearFecha(iso) {
+      if (!iso) return '(sin fecha)';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function construirMensajeReserva() {
+      const personas = campos.personas.value ? (campos.personas.value === '9+' ? '9 o más' : campos.personas.value) : '(sin definir)';
+      const nombre = campos.nombre.value.trim() || '(sin nombre)';
+      const comentario = campos.comentarios.value.trim();
+      let msg = `Hola! Quiero reservar una mesa en Da Marchello.\nPersonas: ${personas}\nFecha: ${formatearFecha(campos.fecha.value)}\nTurno: ${campos.turno.value}\nNombre: ${nombre}`;
+      if (comentario) msg += `\nComentarios: ${comentario}`;
+      return msg;
+    }
+
+    function actualizarPreview() {
+      preview.textContent = construirMensajeReserva();
+    }
+
+    Object.values(campos).forEach(el => el.addEventListener('input', actualizarPreview));
+    Object.values(campos).forEach(el => el.addEventListener('change', actualizarPreview));
+
+    function mostrarError(id, visible) {
+      document.getElementById(`err-${id}`).classList.toggle('hidden', !visible);
+    }
+
+    function validarReserva() {
+      const errores = [];
+      if (!campos.personas.value) { mostrarError('personas', true); errores.push(campos.personas); }
+      else mostrarError('personas', false);
+
+      if (!campos.fecha.value || campos.fecha.value < hoyAR) { mostrarError('fecha', true); errores.push(campos.fecha); }
+      else mostrarError('fecha', false);
+
+      if (!campos.nombre.value.trim()) { mostrarError('nombre', true); errores.push(campos.nombre); }
+      else mostrarError('nombre', false);
+
+      return errores;
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const errores = validarReserva();
+      if (errores.length) {
+        errores[0].focus();
+        return;
+      }
+      window.open(waLink(construirMensajeReserva()), '_blank', 'noopener');
+    });
+
+    actualizarPreview();
+
+    /* ---------- Estado abierto / cerrado (horario de Buenos Aires) ---------- */
+    function actualizarEstado() {
+      const tz = { timeZone: 'America/Argentina/Buenos_Aires' };
+      const dia = new Intl.DateTimeFormat('en-US', { ...tz, weekday: 'short' }).format(new Date());
+      const hora = Number(new Intl.DateTimeFormat('en-US', { ...tz, hour: 'numeric', hourCycle: 'h23' }).format(new Date()));
+      const minuto = Number(new Intl.DateTimeFormat('en-US', { ...tz, minute: 'numeric' }).format(new Date()));
+      const min = hora * 60 + minuto;
+
+      const almuerzo = min >= 12 * 60 && min < 15 * 60 + 30;
+      const cena = min >= 20 * 60; // hasta las 00:00
+      const abierto = dia !== 'Mon' && (almuerzo || cena);
+
+      const el = document.getElementById('estadoAbierto');
+      el.innerHTML = abierto
+        ? '<span class="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span> Abierto ahora'
+        : '<span class="h-2 w-2 rounded-full bg-red-400" aria-hidden="true"></span> Cerrado en este momento';
+    }
+    actualizarEstado();
+    setInterval(actualizarEstado, 60000);
+
+    /* ---------- Menú móvil ---------- */
+    const btnMenu = document.getElementById('menuToggle');
+    const menuMovil = document.getElementById('menuMovil');
+    btnMenu.addEventListener('click', () => {
+      const abierto = btnMenu.getAttribute('aria-expanded') === 'true';
+      btnMenu.setAttribute('aria-expanded', String(!abierto));
+      btnMenu.setAttribute('aria-label', abierto ? 'Abrir menú de navegación' : 'Cerrar menú de navegación');
+      menuMovil.classList.toggle('hidden', abierto);
+    });
+    menuMovil.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      btnMenu.setAttribute('aria-expanded', 'false');
+      btnMenu.setAttribute('aria-label', 'Abrir menú de navegación');
+      menuMovil.classList.add('hidden');
+    }));
+
+    /* ---------- Inicialización ---------- */
+    document.getElementById('anio').textContent = new Date().getFullYear();
+    renderMenu('antipasti');
+    lucide.createIcons();
+  </script>
+</body>
+</html>
