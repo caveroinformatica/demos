@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Encanto | Restaurante Peruano en San Martín</title>
+  <meta name="description" content="El Encanto, restaurante de gastronomía peruana en San Martín: ceviche, lomo saltado, ají de gallina y pisco sour. Reservá tu mesa por WhatsApp. 4.3★ con más de 2.700 reseñas en Google.">
+  <meta name="theme-color" content="#3b1a10">
+  <meta property="og:title" content="El Encanto | Comida del Perú en San Martín">
+  <meta property="og:description" content="Sabor auténtico de la cocina peruana, porciones abundantes y atención cálida.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: { DEFAULT: '#f7ecd9', 100: '#efe0c4', 50: '#fbf4e7' },
+            rojo: { DEFAULT: '#b92a2e', dark: '#8f1d22', light: '#d4484c' },
+            oro: { DEFAULT: '#e3a22b', light: '#f2c25e' },
+            chocolate: { DEFAULT: '#3b1a10', soft: '#5a2c1c', deep: '#2a110a' }
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Nunito', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    html { scroll-padding-top: 6rem; }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+    .text-balance { text-wrap: balance; }
+  </style>
+</head>
+
+<body class="bg-crema font-sans text-chocolate antialiased">
+
+  <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-oro focus:px-4 focus:py-2 focus:text-chocolate">Saltar al contenido</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-chocolate/10 bg-crema/95 backdrop-blur-md">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6" aria-label="Navegación principal">
+      <a href="#inicio" class="flex flex-col leading-none rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo">
+        <span class="font-serif text-2xl font-extrabold text-rojo">El Encanto</span>
+        <span class="mt-1 text-[0.65rem] font-bold uppercase tracking-[0.3em] text-chocolate-soft">Comida del Perú</span>
+      </a>
+
+      <ul class="hidden items-center gap-7 text-sm font-bold md:flex">
+        <li><a href="#menu" class="rounded-md px-1 text-chocolate/80 transition-colors hover:text-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo">Menú</a></li>
+        <li><a href="#servicios" class="rounded-md px-1 text-chocolate/80 transition-colors hover:text-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo">Servicios</a></li>
+        <li><a href="#reservas" class="rounded-md px-1 text-chocolate/80 transition-colors hover:text-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo">Reservas</a></li>
+        <li><a href="#opiniones" class="rounded-md px-1 text-chocolate/80 transition-colors hover:text-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo">Opiniones</a></li>
+        <li><a href="#ubicacion" class="rounded-md px-1 text-chocolate/80 transition-colors hover:text-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo">Ubicación</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=El+Encanto+Restaurante+Peruano+San+Martin" target="_blank" rel="noopener"
+           class="hidden items-center gap-2 rounded-full border border-oro/60 bg-white px-3 py-1.5 text-xs transition-colors hover:border-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo sm:inline-flex"
+           aria-label="Calificación 4.3 estrellas con más de 2.700 opiniones en Google Maps">
+          <i data-lucide="star" class="h-3.5 w-3.5 fill-oro text-oro" aria-hidden="true"></i>
+          <span class="font-extrabold">4.3</span>
+          <span class="text-chocolate/70">(2.700+ opiniones)</span>
+        </a>
+        <a href="#menu" class="rounded-full bg-rojo px-4 py-2 text-sm font-extrabold text-white transition-colors hover:bg-rojo-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo focus-visible:ring-offset-2 focus-visible:ring-offset-crema">Menú</a>
+        <button type="button" id="menuToggle" aria-expanded="false" aria-controls="menuMovil" aria-label="Abrir menú de navegación"
+                class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-chocolate/20 bg-white transition-colors hover:border-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo md:hidden">
+          <i data-lucide="menu" class="h-5 w-5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div id="menuMovil" class="hidden border-t border-chocolate/10 bg-crema md:hidden">
+      <ul class="flex flex-col px-4 py-3 text-sm font-bold">
+        <li><a href="#menu" class="block rounded-lg px-3 py-3 text-chocolate/85 hover:bg-crema-100 hover:text-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo">Menú</a></li>
+        <li><a href="#servicios" class="block rounded-lg px-3 py-3 text-chocolate/85 hover:bg-crema-100 hover:text-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo">Servicios</a></li>
+        <li><a href="#reservas" class="block rounded-lg px-3 py-3 text-chocolate/85 hover:bg-crema-100 hover:text-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo">Reservas</a></li>
+        <li><a href="#opiniones" class="block rounded-lg px-3 py-3 text-chocolate/85 hover:bg-crema-100 hover:text-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo">Opiniones</a></li>
+        <li><a href="#ubicacion" class="block rounded-lg px-3 py-3 text-chocolate/85 hover:bg-crema-100 hover:text-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo">Ubicación</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/5491151332847?text=Hola!%20Quiero%20hacer%20una%20consulta%20en%20El%20Encanto."
+     target="_blank" rel="noopener"
+     aria-label="Escribinos por WhatsApp"
+     class="fixed bottom-5 right-5 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-chocolate/40 transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366]/50">
+    <svg viewBox="0 0 24 24" class="h-7 w-7 fill-current" aria-hidden="true" focusable="false">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.15h-.01a8.22 8.22 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.25 8.23zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.75.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/>
+    </svg>
+  </a>
+
+  <main id="contenido">
+
+    <!-- ================= HERO ================= -->
+    <section id="inicio" class="relative isolate flex min-h-[90vh] items-center overflow-hidden pt-24">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&amp;w=1200"
+           alt="Platos de comida tradicional servidos en la mesa"
+           width="1200" height="800" fetchpriority="high"
+           class="absolute inset-0 -z-10 h-full w-full object-cover">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-chocolate-deep/95 via-chocolate/85 to-chocolate/40" aria-hidden="true"></div>
+      <div class="absolute inset-x-0 bottom-0 -z-10 h-1.5 bg-gradient-to-r from-rojo via-oro to-rojo" aria-hidden="true"></div>
+
+      <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-oro/60 bg-chocolate-deep/50 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-oro-light">
+            <i data-lucide="flame" class="h-4 w-4 text-rojo-light" aria-hidden="true"></i>
+            Sabor auténtico del Perú
+          </p>
+          <h1 class="font-serif text-4xl font-extrabold leading-tight text-crema sm:text-5xl lg:text-6xl text-balance">
+            Los sabores del Perú, <span class="italic text-oro">como en su tierra</span>
+          </h1>
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-crema/90 sm:text-lg">
+            Ceviche fresco, lomo saltado al wok, porciones abundantes y una atención que te hace sentir en casa. Pasá a probar el Perú en San Martín.
+          </p>
+
+          <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+            <a href="#menu"
+               class="inline-flex items-center justify-center gap-2 rounded-full bg-rojo px-7 py-3.5 font-extrabold text-white transition-colors hover:bg-rojo-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo focus-visible:ring-offset-2 focus-visible:ring-offset-chocolate">
+              <i data-lucide="utensils" class="h-5 w-5" aria-hidden="true"></i>
+              Ver Carta
+            </a>
+            <a href="#reservas"
+               class="inline-flex items-center justify-center gap-2 rounded-full border-2 border-oro px-7 py-3.5 font-extrabold text-oro-light transition-colors hover:bg-oro hover:text-chocolate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro focus-visible:ring-offset-2 focus-visible:ring-offset-chocolate">
+              <i data-lucide="calendar-days" class="h-5 w-5" aria-hidden="true"></i>
+              Reservar Mesa
+            </a>
+          </div>
+
+          <div class="mt-10 flex flex-wrap items-center gap-6 text-sm text-crema/90">
+            <span class="inline-flex items-center gap-2">
+              <i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i>
+              4.3 en Google · 2.700+ reseñas
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <i data-lucide="map-pin" class="h-4 w-4 text-oro" aria-hidden="true"></i>
+              Sarmiento 2052, San Martín
+            </span>
+            <span id="estadoAbierto" class="inline-flex items-center gap-2 rounded-full bg-chocolate-deep/60 px-3 py-1" aria-live="polite">
+              <span class="h-2 w-2 rounded-full bg-crema/40" aria-hidden="true"></span>
+              Verificando horario…
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICIOS ================= -->
+    <section id="servicios" class="scroll-mt-24 bg-crema-50 py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <header class="mx-auto max-w-2xl text-center">
+          <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-rojo">Cómo disfrutarnos</p>
+          <h2 class="mt-3 font-serif text-3xl font-extrabold text-chocolate sm:text-4xl text-balance">Comé en el salón o llevátelo a casa</h2>
+        </header>
+
+        <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <li class="flex flex-col items-start rounded-2xl bg-crema p-6">
+            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-rojo/10 text-rojo" aria-hidden="true"><i data-lucide="users" class="h-6 w-6"></i></span>
+            <h3 class="mt-4 font-serif text-lg font-bold">Salón</h3>
+            <p class="mt-2 text-sm leading-relaxed text-chocolate/75">Un ambiente cálido para compartir la mesa en familia o con amigos.</p>
+          </li>
+          <li class="flex flex-col items-start rounded-2xl bg-crema p-6">
+            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-rojo/10 text-rojo" aria-hidden="true"><i data-lucide="calendar-days" class="h-6 w-6"></i></span>
+            <h3 class="mt-4 font-serif text-lg font-bold">Reservas</h3>
+            <p class="mt-2 text-sm leading-relaxed text-chocolate/75">Reservá tu mesa con anticipación para no quedarte sin lugar.</p>
+            <a href="#reservas" class="mt-4 inline-flex items-center gap-1 text-sm font-extrabold text-rojo hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo rounded-md">Reservar <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          </li>
+          <li class="flex flex-col items-start rounded-2xl bg-crema p-6">
+            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-rojo/10 text-rojo" aria-hidden="true"><i data-lucide="shopping-bag" class="h-6 w-6"></i></span>
+            <h3 class="mt-4 font-serif text-lg font-bold">Para llevar</h3>
+            <p class="mt-2 text-sm leading-relaxed text-chocolate/75">Armá tu pedido y pasá a buscarlo por el local.</p>
+            <a href="https://wa.me/5491151332847?text=Hola!%20Quiero%20hacer%20un%20pedido%20para%20llevar." target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-1 text-sm font-extrabold text-rojo hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo rounded-md">Pedir por WhatsApp <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          </li>
+          <li class="flex flex-col items-start rounded-2xl bg-crema p-6">
+            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-rojo/10 text-rojo" aria-hidden="true"><i data-lucide="flame" class="h-6 w-6"></i></span>
+            <h3 class="mt-4 font-serif text-lg font-bold">Cocina en el momento</h3>
+            <p class="mt-2 text-sm leading-relaxed text-chocolate/75">Cada plato se prepara al pedido, con ingredientes frescos del día.</p>
+            <a href="#menu" class="mt-4 inline-flex items-center gap-1 text-sm font-extrabold text-rojo hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo rounded-md">Ver carta <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= MENÚ ================= -->
+    <section id="menu" class="scroll-mt-24 bg-crema py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <header class="mx-auto max-w-2xl text-center">
+          <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-rojo">Nuestra carta</p>
+          <h2 class="mt-3 font-serif text-3xl font-extrabold text-chocolate sm:text-4xl text-balance">Clásicos peruanos, sabor de verdad</h2>
+          <p class="mt-4 text-chocolate/70">Elegí tus platos, sumalos a tu pedido o consultá por WhatsApp.</p>
+        </header>
+
+        <!-- Pestañas -->
+        <div class="mt-12 overflow-x-auto pb-2">
+          <div role="tablist" aria-label="Categorías del menú" class="flex min-w-max justify-start gap-2 sm:justify-center">
+            <button role="tab" type="button" id="tab-entradas" aria-selected="true" aria-controls="panel-menu" data-cat="entradas"
+                    class="tab-btn rounded-full border border-chocolate/20 bg-white px-5 py-2.5 text-sm font-extrabold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo">Entradas</button>
+            <button role="tab" type="button" id="tab-fuertes" aria-selected="false" aria-controls="panel-menu" data-cat="fuertes" tabindex="-1"
+                    class="tab-btn rounded-full border border-chocolate/20 bg-white px-5 py-2.5 text-sm font-extrabold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo">Platos Fuertes</button>
+            <button role="tab" type="button" id="tab-chifa" aria-selected="false" aria-controls="panel-menu" data-cat="chifa" tabindex="-1"
+                    class="tab-btn rounded-full border border-chocolate/20 bg-white px-5 py-2.5 text-sm font-extrabold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo">Chifa</button>
+            <button role="tab" type="button" id="tab-bebidas" aria-selected="false" aria-controls="panel-menu" data-cat="bebidas" tabindex="-1"
+                    class="tab-btn rounded-full border border-chocolate/20 bg-white px-5 py-2.5 text-sm font-extrabold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo">Bebidas</button>
+            <button role="tab" type="button" id="tab-postres" aria-selected="false" aria-controls="panel-menu" data-cat="postres" tabindex="-1"
+                    class="tab-btn rounded-full border border-chocolate/20 bg-white px-5 py-2.5 text-sm font-extrabold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo">Postres</button>
+          </div>
+        </div>
+
+        <!-- Grilla de platos -->
+        <div id="panel-menu" role="tabpanel" aria-labelledby="tab-entradas" class="mt-10">
+          <div id="gridMenu" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+          <p class="mt-8 text-center text-xs text-chocolate/60">Precios orientativos en pesos argentinos, sujetos a cambios. Consultá el día del local por platos del día y opciones sin TACC.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESERVAS ================= -->
+    <section id="reservas" class="scroll-mt-24 bg-chocolate py-20 sm:py-28">
+      <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-oro-light">Reservas</p>
+          <h2 class="mt-3 font-serif text-3xl font-extrabold text-crema sm:text-4xl text-balance">Reservá tu mesa en un minuto</h2>
+          <p class="mt-4 max-w-md text-crema/75">Completá el formulario y te llegará un mensaje listo para enviar por WhatsApp. Te confirmamos a la brevedad.</p>
+          <ul class="mt-8 space-y-4 text-sm text-crema/85">
+            <li class="flex items-start gap-3">
+              <i data-lucide="clock" class="mt-0.5 h-5 w-5 shrink-0 text-oro" aria-hidden="true"></i>
+              <span>Martes a domingos de 12:00 a 23:00 hs · Lunes cerrado</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="users" class="mt-0.5 h-5 w-5 shrink-0 text-oro" aria-hidden="true"></i>
+              <span>Para grupos grandes o celebraciones, escribinos con anticipación.</span>
+            </li>
+          </ul>
+        </div>
+
+        <form id="reservaForm" novalidate class="rounded-3xl border border-oro/30 bg-chocolate-soft/40 p-6 shadow-2xl shadow-chocolate-deep/50 sm:p-8">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="personas" class="mb-2 block text-sm font-bold text-crema">Cantidad de personas</label>
+              <select id="personas" name="personas" class="w-full rounded-xl border border-oro/40 bg-chocolate-deep px-4 py-3 text-crema transition-colors focus:border-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro" style="color-scheme: dark;">
+                <option value="">Seleccioná…</option>
+                <option>1</option><option>2</option><option>3</option><option>4</option>
+                <option>5</option><option>6</option><option>7</option><option>8</option>
+                <option value="9+">9 o más</option>
+              </select>
+              <p id="err-personas" class="mt-2 hidden text-sm text-red-300" aria-live="polite">Indicá la cantidad de personas.</p>
+            </div>
+
+            <div>
+              <label for="fecha" class="mb-2 block text-sm font-bold text-crema">Fecha</label>
+              <input id="fecha" name="fecha" type="date" autocomplete="off"
+                     class="w-full rounded-xl border border-oro/40 bg-chocolate-deep px-4 py-3 text-crema transition-colors focus:border-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro" style="color-scheme: dark;">
+              <p id="err-fecha" class="mt-2 hidden text-sm text-red-300" aria-live="polite">Elegí una fecha válida.</p>
+            </div>
+
+            <div>
+              <label for="turno" class="mb-2 block text-sm font-bold text-crema">Turno</label>
+              <select id="turno" name="turno" class="w-full rounded-xl border border-oro/40 bg-chocolate-deep px-4 py-3 text-crema transition-colors focus:border-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro" style="color-scheme: dark;">
+                <option value="Almuerzo">Almuerzo</option>
+                <option value="Cena" selected>Cena</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="nombre" class="mb-2 block text-sm font-bold text-crema">Nombre</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej: Carlos Quispe…"
+                     class="w-full rounded-xl border border-oro/40 bg-chocolate-deep px-4 py-3 text-crema placeholder:text-crema/40 transition-colors focus:border-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro">
+              <p id="err-nombre" class="mt-2 hidden text-sm text-red-300" aria-live="polite">Ingresá un nombre para la reserva.</p>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="comentarios" class="mb-2 block text-sm font-bold text-crema">Comentarios <span class="font-normal text-crema/60">(opcional)</span></label>
+              <textarea id="comentarios" name="comentarios" rows="2" placeholder="Ej: Celebramos un cumpleaños, mesa cerca de la ventana…"
+                        class="w-full resize-none rounded-xl border border-oro/40 bg-chocolate-deep px-4 py-3 text-crema placeholder:text-crema/40 transition-colors focus:border-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro"></textarea>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-xl border border-dashed border-oro/40 bg-chocolate-deep/60 p-4">
+            <p class="text-xs font-extrabold uppercase tracking-widest text-oro-light">Vista previa del mensaje</p>
+            <p id="previewReserva" class="mt-2 whitespace-pre-line text-sm leading-relaxed text-crema/80" aria-live="polite"></p>
+          </div>
+
+          <button type="submit" id="btnReserva"
+                  class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 font-extrabold text-white transition-colors hover:bg-[#1ebe5b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 focus-visible:ring-offset-chocolate">
+            <i data-lucide="message-circle" class="h-5 w-5" aria-hidden="true"></i>
+            Enviar reserva por WhatsApp
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= PRUEBA SOCIAL ================= -->
+    <section id="opiniones" class="scroll-mt-24 bg-crema py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <header class="mx-auto max-w-2xl text-center">
+          <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-rojo">Opiniones</p>
+          <h2 class="mt-3 font-serif text-3xl font-extrabold text-chocolate sm:text-4xl text-balance">Lo que dicen nuestros comensales</h2>
+          <p class="mt-4 inline-flex items-center gap-2 text-chocolate/75">
+            <i data-lucide="star" class="h-5 w-5 fill-oro text-oro" aria-hidden="true"></i>
+            <span class="font-extrabold text-chocolate">4.3</span> promedio en Google · más de 2.700 reseñas
+          </p>
+        </header>
+
+        <div class="mt-14 grid gap-6 md:grid-cols-3">
+          <!-- TODO: reemplazar por reseñas reales copiadas de Google Maps (con autorización o citando la fuente). -->
+          <article class="flex flex-col rounded-2xl bg-white p-7 shadow-sm ring-1 ring-chocolate/5 transition-shadow hover:shadow-md">
+            <div class="flex gap-1" role="img" aria-label="5 de 5 estrellas">
+              <i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i>
+            </div>
+            <p class="mt-5 flex-1 font-serif text-lg italic leading-relaxed text-chocolate/90">“El lomo saltado tiene un sabor auténtico, con porciones enormes. Salimos llenísimos y con ganas de volver.”</p>
+            <footer class="mt-6 text-sm">
+              <span class="block font-extrabold text-chocolate">Reseña de muestra</span>
+              <span class="text-chocolate/60">Platos fuertes</span>
+            </footer>
+          </article>
+
+          <article class="flex flex-col rounded-2xl bg-white p-7 shadow-sm ring-1 ring-chocolate/5 transition-shadow hover:shadow-md">
+            <div class="flex gap-1" role="img" aria-label="5 de 5 estrellas">
+              <i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i>
+            </div>
+            <p class="mt-5 flex-1 font-serif text-lg italic leading-relaxed text-chocolate/90">“El ceviche estaba fresquísimo, con el punto de leche de tigre justo. Nos atendieron con mucha amabilidad y buena onda.”</p>
+            <footer class="mt-6 text-sm">
+              <span class="block font-extrabold text-chocolate">Reseña de muestra</span>
+              <span class="text-chocolate/60">Atención</span>
+            </footer>
+          </article>
+
+          <article class="flex flex-col rounded-2xl bg-white p-7 shadow-sm ring-1 ring-chocolate/5 transition-shadow hover:shadow-md">
+            <div class="flex gap-1" role="img" aria-label="4 de 5 estrellas">
+              <i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 fill-oro text-oro" aria-hidden="true"></i><i data-lucide="star" class="h-4 w-4 text-oro/30" aria-hidden="true"></i>
+            </div>
+            <p class="mt-5 flex-1 font-serif text-lg italic leading-relaxed text-chocolate/90">“El arroz chaufa es de los mejores de la zona, abundante y con mucho sabor. Ideal para ir en grupo y probar varios platos.”</p>
+            <footer class="mt-6 text-sm">
+              <span class="block font-extrabold text-chocolate">Reseña de muestra</span>
+              <span class="text-chocolate/60">Chifa</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= UBICACIÓN Y CONTACTO ================= -->
+    <section id="ubicacion" class="scroll-mt-24 bg-crema-50 py-20 sm:py-28">
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-5">
+        <div class="lg:col-span-2">
+          <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-rojo">Ubicación</p>
+          <h2 class="mt-3 font-serif text-3xl font-extrabold text-chocolate sm:text-4xl text-balance">Te esperamos en San Martín</h2>
+
+          <ul class="mt-8 space-y-6 text-sm">
+            <li class="flex items-start gap-4">
+              <i data-lucide="map-pin" class="mt-0.5 h-5 w-5 shrink-0 text-rojo" aria-hidden="true"></i>
+              <div>
+                <p class="font-extrabold text-chocolate">Dirección</p>
+                <p class="text-chocolate/75">Sarmiento 2052, San Martín, Provincia de Buenos Aires</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <i data-lucide="clock" class="mt-0.5 h-5 w-5 shrink-0 text-rojo" aria-hidden="true"></i>
+              <div>
+                <p class="font-extrabold text-chocolate">Horarios</p>
+                <p class="text-chocolate/75">Martes a domingos: 12:00 a 23:00 hs</p>
+                <p class="text-chocolate/50">Lunes cerrado</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <i data-lucide="phone" class="mt-0.5 h-5 w-5 shrink-0 text-rojo" aria-hidden="true"></i>
+              <div>
+                <p class="font-extrabold text-chocolate">Teléfono / WhatsApp</p>
+                <a href="tel:+5491151332847" class="text-chocolate/75 transition-colors hover:text-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo rounded-md">+54 9 11 5133-2847</a>
+              </div>
+            </li>
+          </ul>
+
+          <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=El+Encanto+Restaurante+Peruano+San+Martin" target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-2 rounded-full bg-rojo px-6 py-3 font-extrabold text-white transition-colors hover:bg-rojo-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo focus-visible:ring-offset-2 focus-visible:ring-offset-crema-50">
+              <i data-lucide="navigation" class="h-5 w-5" aria-hidden="true"></i>
+              Cómo llegar
+            </a>
+            <a href="https://wa.me/5491151332847?text=Hola!%20Quiero%20consultar%20por%20una%20reserva%20en%20El%20Encanto."
+               target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-2 rounded-full border-2 border-chocolate/20 px-6 py-3 font-extrabold text-chocolate transition-colors hover:border-rojo hover:text-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo focus-visible:ring-offset-2 focus-visible:ring-offset-crema-50">
+              <i data-lucide="message-circle" class="h-5 w-5" aria-hidden="true"></i>
+              Escribinos
+            </a>
+          </div>
+        </div>
+
+        <div class="overflow-hidden rounded-3xl border border-chocolate/10 shadow-xl shadow-chocolate/10 lg:col-span-3">
+          <iframe
+            title="Mapa de ubicación de El Encanto Restaurante Peruano en San Martín"
+            src="https://www.google.com/maps?q=El+Encanto+Restaurante+Peruano+San+Martin&amp;output=embed"
+            width="100%" height="460" style="border:0;" allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="block h-[460px] w-full"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-oro/30 bg-chocolate-deep py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-sm text-crema/70 sm:flex-row sm:px-6">
+      <p class="font-serif text-lg font-extrabold text-oro-light">El Encanto</p>
+      <p>© <span id="anio"></span> El Encanto Restaurante Peruano · Sarmiento 2052, San Martín</p>
+    </div>
+  </footer>
+
+  <!-- ================= ORDEN FLOTANTE ================= -->
+  <div id="barraOrden" class="fixed bottom-5 left-4 right-24 z-40 hidden sm:left-6 sm:right-auto sm:w-[22rem]">
+    <div class="overflow-hidden rounded-2xl border border-oro/50 bg-chocolate-deep shadow-2xl shadow-chocolate-deep/60">
+      <button type="button" id="btnVerOrden" aria-expanded="false" aria-controls="detalleOrden"
+              class="flex w-full items-center justify-between gap-3 px-5 py-4 text-left text-crema transition-colors hover:bg-chocolate-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-oro">
+        <span class="flex items-center gap-3">
+          <i data-lucide="shopping-bag" class="h-5 w-5 text-oro" aria-hidden="true"></i>
+          <span class="font-extrabold">Tu pedido · <span id="cantOrden">0</span> <span id="textoPlatos">platos</span></span>
+        </span>
+        <span class="font-extrabold text-oro-light tabular-nums" id="totalOrden">$0</span>
+      </button>
+
+      <div id="detalleOrden" class="hidden border-t border-oro/30 px-5 py-4 text-crema">
+        <ul id="listaOrden" class="max-h-56 space-y-3 overflow-y-auto text-sm"></ul>
+        <div class="mt-4 flex gap-3">
+          <button type="button" id="btnVaciar"
+                  class="inline-flex items-center gap-2 rounded-full border border-crema/30 px-4 py-2.5 text-sm font-semibold transition-colors hover:border-rojo-light hover:text-rojo-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro">
+            <i data-lucide="trash-2" class="h-4 w-4" aria-hidden="true"></i>
+            Vaciar
+          </button>
+          <button type="button" id="btnEnviarOrden"
+                  class="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-sm font-extrabold text-white transition-colors hover:bg-[#1ebe5b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]">
+            <i data-lucide="message-circle" class="h-4 w-4" aria-hidden="true"></i>
+            Enviar pedido
+          </button>
+        </div>
+        <p class="mt-3 text-xs text-crema/60">Los precios son orientativos y se confirman al momento.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ---------- Utilidades ---------- */
+    const WA_NUMERO = '5491151332847';
+    const fmtPrecio = n => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(n);
+    const waLink = texto => `https://wa.me/${WA_NUMERO}?text=${encodeURIComponent(texto)}`;
+
+    /* ---------- Datos del menú (precios orientativos, editables) ---------- */
+    const MENU = {
+      entradas: [
+        { id: 'e1', nombre: 'Ceviche Clásico', descripcion: 'Pescado blanco fresco marinado en limón, ají limo, cebolla morada y choclo, con camote.', estrellas: ['Pescado fresco', 'Leche de tigre'], precio: 17500 },
+        { id: 'e2', nombre: 'Causa Limeña', descripcion: 'Puré de papa amarilla con ají amarillo, relleno de pollo o atún, con palta y huevo.', estrellas: ['Papa amarilla', 'Ají amarillo'], precio: 12500 },
+        { id: 'e3', nombre: 'Papa a la Huancaína', descripcion: 'Papas doradas bañadas en salsa cremosa de queso fresco y ají amarillo.', estrellas: ['Salsa huancaína', 'Queso fresco'], precio: 10500 },
+        { id: 'e4', nombre: 'Anticuchos de Corazón', descripcion: 'Brochetas de corazón de res marinadas en ají panca, con papas y choclo.', estrellas: ['Ají panca', 'Corazón de res'], precio: 14800 }
+      ],
+      fuertes: [
+        { id: 'f1', nombre: 'Lomo Saltado', descripcion: 'Lomo de res salteado al wok con cebolla, tomate y ají, servido con arroz y papas fritas.', estrellas: ['Lomo', 'Salteado al wok'], precio: 19500 },
+        { id: 'f2', nombre: 'Ají de Gallina', descripcion: 'Pollo deshilachado en crema de ají amarillo y nueces, con arroz y papa.', estrellas: ['Ají amarillo', 'Pollo'], precio: 16500 },
+        { id: 'f3', nombre: 'Jalea Mixta', descripcion: 'Pescado y mariscos apanados y crocantes, con yuca frita, salsa criolla y limón.', estrellas: ['Pescado', 'Mariscos'], precio: 18500 },
+        { id: 'f4', nombre: 'Seco de Res', descripcion: 'Guiso de carne cocida en cilantro y cerveza, con frejoles y arroz.', estrellas: ['Cilantro', 'Frejoles'], precio: 17200 }
+      ],
+      chifa: [
+        { id: 'h1', nombre: 'Arroz Chaufa de Pollo', descripcion: 'Arroz salteado al wok con huevo, cebolla china y pollo, al estilo chifa.', estrellas: ['Pollo', 'Wok'], precio: 14500 },
+        { id: 'h2', nombre: 'Arroz Chaufa Mixto', descripcion: 'Arroz chaufa con pollo, cerdo y langostinos, con mucho sabor a wok.', estrellas: ['Mixto', 'Langostinos'], precio: 17500 },
+        { id: 'h3', nombre: 'Tallarín Saltado', descripcion: 'Fideos salteados con carne, tomate, cebolla y ají, con un toque de soja.', estrellas: ['Tallarines', 'Soja'], precio: 15800 },
+        { id: 'h4', nombre: 'Pollo Chifa Agridulce', descripcion: 'Trozos de pollo crocantes en salsa agridulce, con arroz blanco.', estrellas: ['Pollo', 'Agridulce'], precio: 16200 }
+      ],
+      bebidas: [
+        { id: 'b1', nombre: 'Pisco Sour', descripcion: 'Pisco, limón, jarabe y clara de huevo, batido con amargo de angostura.', estrellas: ['Pisco', 'Limón'], precio: 6800 },
+        { id: 'b2', nombre: 'Chicha Morada', descripcion: 'Bebida tradicional de maíz morado, con piña, canela y clavo de olor. Jarra para compartir.', estrellas: ['Maíz morado', 'Casera'], precio: 4800 },
+        { id: 'b3', nombre: 'Limonada Peruana', descripcion: 'Limón recién exprimido con hielo y un toque de menta.', estrellas: ['Limón', 'Menta'], precio: 4200 },
+        { id: 'b4', nombre: 'Gaseosa Peruana', descripcion: 'Gaseosa de sabor típico del Perú, bien helada.', estrellas: ['Sabor peruano'], precio: 3500 }
+      ],
+      postres: [
+        { id: 'd1', nombre: 'Suspiro Limeño', descripcion: 'Manjar blanco cremoso con merengue de oporto, un clásico de Lima.', estrellas: ['Manjar blanco', 'Oporto'], precio: 6200 },
+        { id: 'd2', nombre: 'Mazamorra Morada', descripcion: 'Postre de maíz morado con frutas secas y canela, servido frío o tibio.', estrellas: ['Maíz morado', 'Canela'], precio: 4800 },
+        { id: 'd3', nombre: 'Picarones', descripcion: 'Buñuelos de zapallo y camote con miel de chancaca.', estrellas: ['Zapallo', 'Chancaca'], precio: 5500 },
+        { id: 'd4', nombre: 'Torta de Lúcuma', descripcion: 'Porción de torta cremosa con lúcuma, pensada para compartir.', estrellas: ['Lúcuma', 'Casera'], precio: 5800 }
+      ]
+    };
+
+    const TODOS = Object.values(MENU).flat();
+    const ITEM = Object.fromEntries(TODOS.map(i => [i.id, i]));
+
+    /* ---------- Render del menú ---------- */
+    const gridMenu = document.getElementById('gridMenu');
+    const panelMenu = document.getElementById('panel-menu');
+
+    function tarjetaHTML(item) {
+      return `
+        <article class="flex flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-chocolate/5 transition-shadow hover:shadow-md">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="font-serif text-xl font-extrabold leading-snug text-chocolate">${item.nombre}</h3>
+            <span class="shrink-0 font-extrabold text-rojo tabular-nums">${fmtPrecio(item.precio)}</span>
+          </div>
+          <p class="mt-3 flex-1 text-sm leading-relaxed text-chocolate/75">${item.descripcion}</p>
+          <ul class="mt-5 flex flex-wrap gap-2" aria-label="Ingredientes destacados">
+            ${item.estrellas.map(e => `<li class="rounded-full bg-oro/15 px-3 py-1 text-xs font-bold text-chocolate-soft">${e}</li>`).join('')}
+          </ul>
+          <div class="mt-6 flex gap-3">
+            <button type="button" data-add="${item.id}" aria-label="Agregar ${item.nombre} al pedido"
+                    class="flex flex-1 items-center justify-center gap-2 rounded-full bg-rojo px-4 py-2.5 text-sm font-extrabold text-white transition-colors hover:bg-rojo-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo focus-visible:ring-offset-2">
+              <i data-lucide="plus" class="h-4 w-4" aria-hidden="true"></i>
+              Agregar al pedido
+            </button>
+            <a href="${waLink(`Hola! Quisiera consultar por: ${item.nombre}`)}" target="_blank" rel="noopener"
+               aria-label="Consultar ${item.nombre} por WhatsApp"
+               class="inline-flex items-center justify-center gap-2 rounded-full border border-chocolate/20 px-4 py-2.5 text-sm font-bold transition-colors hover:border-rojo hover:text-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rojo">
+              <i data-lucide="message-circle" class="h-4 w-4" aria-hidden="true"></i>
+              <span class="sr-only sm:not-sr-only">Consultar</span>
+            </a>
+          </div>
+        </article>`;
+    }
+
+    function renderMenu(cat) {
+      gridMenu.innerHTML = MENU[cat].map(tarjetaHTML).join('');
+      panelMenu.setAttribute('aria-labelledby', `tab-${cat}`);
+      lucide.createIcons();
+    }
+
+    /* ---------- Estilos de pestañas ---------- */
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+
+    function activarTab(tab) {
+      tabs.forEach(t => {
+        const activa = t === tab;
+        t.setAttribute('aria-selected', String(activa));
+        t.tabIndex = activa ? 0 : -1;
+        t.classList.toggle('bg-rojo', activa);
+        t.classList.toggle('text-white', activa);
+        t.classList.toggle('border-rojo', activa);
+        t.classList.toggle('bg-white', !activa);
+        t.classList.toggle('text-chocolate', !activa);
+      });
+      renderMenu(tab.dataset.cat);
+    }
+
+    /* ---------- Pestañas accesibles (flechas + Home/End) ---------- */
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activarTab(tab));
+      tab.addEventListener('keydown', e => {
+        let nuevo = null;
+        if (e.key === 'ArrowRight') nuevo = tabs[(idx + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') nuevo = tabs[(idx - 1 + tabs.length) % tabs.length];
+        if (e.key === 'Home') nuevo = tabs[0];
+        if (e.key === 'End') nuevo = tabs[tabs.length - 1];
+        if (nuevo) { e.preventDefault(); nuevo.focus(); activarTab(nuevo); }
+      });
+    });
+
+    // Delegación para agregar platos
+    gridMenu.addEventListener('click', e => {
+      const btn = e.target.closest('[data-add]');
+      if (!btn) return;
+      agregarOrden(btn.dataset.add);
+    });
+
+    /* ---------- Pedido ---------- */
+    const orden = {}; // { id: cantidad }
+    const barra = document.getElementById('barraOrden');
+    const detalle = document.getElementById('detalleOrden');
+    const btnVerOrden = document.getElementById('btnVerOrden');
+    const listaOrden = document.getElementById('listaOrden');
+
+    function agregarOrden(id) {
+      orden[id] = (orden[id] || 0) + 1;
+      actualizarOrden();
+    }
+
+    function quitarOrden(id) {
+      if (!orden[id]) return;
+      orden[id]--;
+      if (orden[id] === 0) delete orden[id];
+      actualizarOrden();
+    }
+
+    function actualizarOrden() {
+      const ids = Object.keys(orden);
+      const cantidad = ids.reduce((s, id) => s + orden[id], 0);
+      const total = ids.reduce((s, id) => s + orden[id] * ITEM[id].precio, 0);
+
+      barra.classList.toggle('hidden', cantidad === 0);
+      document.getElementById('cantOrden').textContent = cantidad;
+      document.getElementById('textoPlatos').textContent = cantidad === 1 ? 'plato' : 'platos';
+      document.getElementById('totalOrden').textContent = fmtPrecio(total);
+
+      listaOrden.innerHTML = ids.map(id => `
+        <li class="flex items-center justify-between gap-3">
+          <span class="min-w-0 flex-1 truncate">${orden[id]} × ${ITEM[id].nombre}</span>
+          <span class="flex shrink-0 items-center gap-1">
+            <button type="button" data-quitar="${id}" aria-label="Quitar uno de ${ITEM[id].nombre}"
+                    class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-crema/30 transition-colors hover:border-oro hover:text-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro">
+              <i data-lucide="minus" class="h-3.5 w-3.5" aria-hidden="true"></i>
+            </button>
+            <button type="button" data-sumar="${id}" aria-label="Agregar uno más de ${ITEM[id].nombre}"
+                    class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-crema/30 transition-colors hover:border-oro hover:text-oro focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-oro">
+              <i data-lucide="plus" class="h-3.5 w-3.5" aria-hidden="true"></i>
+            </button>
+          </span>
+        </li>`).join('');
+
+      lucide.createIcons();
+    }
+
+    listaOrden.addEventListener('click', e => {
+      const sumar = e.target.closest('[data-sumar]');
+      const quitar = e.target.closest('[data-quitar]');
+      if (sumar) agregarOrden(sumar.dataset.sumar);
+      if (quitar) quitarOrden(quitar.dataset.quitar);
+    });
+
+    btnVerOrden.addEventListener('click', () => {
+      const abierto = btnVerOrden.getAttribute('aria-expanded') === 'true';
+      btnVerOrden.setAttribute('aria-expanded', String(!abierto));
+      detalle.classList.toggle('hidden', abierto);
+    });
+
+    document.getElementById('btnVaciar').addEventListener('click', () => {
+      Object.keys(orden).forEach(k => delete orden[k]);
+      actualizarOrden();
+      detalle.classList.add('hidden');
+      btnVerOrden.setAttribute('aria-expanded', 'false');
+    });
+
+    document.getElementById('btnEnviarOrden').addEventListener('click', () => {
+      const lineas = Object.keys(orden).map(id => `- ${orden[id]}x ${ITEM[id].nombre} (${fmtPrecio(ITEM[id].precio)})`);
+      const total = Object.keys(orden).reduce((s, id) => s + orden[id] * ITEM[id].precio, 0);
+      const texto = `Hola! Quisiera hacer el siguiente pedido:\n${lineas.join('\n')}\nTotal orientativo: ${fmtPrecio(total)}`;
+      window.open(waLink(texto), '_blank', 'noopener');
+    });
+
+    /* ---------- Reserva ---------- */
+    const form = document.getElementById('reservaForm');
+    const campos = {
+      personas: document.getElementById('personas'),
+      fecha: document.getElementById('fecha'),
+      turno: document.getElementById('turno'),
+      nombre: document.getElementById('nombre'),
+      comentarios: document.getElementById('comentarios')
+    };
+    const preview = document.getElementById('previewReserva');
+
+    // Fecha mínima: hoy en horario de Buenos Aires
+    const hoyAR = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date());
+    campos.fecha.min = hoyAR;
+
+    function formatearFecha(iso) {
+      if (!iso) return '(sin fecha)';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function construirMensajeReserva() {
+      const personas = campos.personas.value ? (campos.personas.value === '9+' ? '9 o más' : campos.personas.value) : '(sin definir)';
+      const nombre = campos.nombre.value.trim() || '(sin nombre)';
+      const comentario = campos.comentarios.value.trim();
+      let msg = `Hola! Quiero reservar una mesa en El Encanto.\nPersonas: ${personas}\nFecha: ${formatearFecha(campos.fecha.value)}\nTurno: ${campos.turno.value}\nNombre: ${nombre}`;
+      if (comentario) msg += `\nComentarios: ${comentario}`;
+      return msg;
+    }
+
+    function actualizarPreview() {
+      preview.textContent = construirMensajeReserva();
+    }
+
+    Object.values(campos).forEach(el => {
+      el.addEventListener('input', actualizarPreview);
+      el.addEventListener('change', actualizarPreview);
+    });
+
+    function mostrarError(id, visible) {
+      document.getElementById(`err-${id}`).classList.toggle('hidden', !visible);
+    }
+
+    function validarReserva() {
+      const errores = [];
+      if (!campos.personas.value) { mostrarError('personas', true); errores.push(campos.personas); }
+      else mostrarError('personas', false);
+
+      if (!campos.fecha.value || campos.fecha.value < hoyAR) { mostrarError('fecha', true); errores.push(campos.fecha); }
+      else mostrarError('fecha', false);
+
+      if (!campos.nombre.value.trim()) { mostrarError('nombre', true); errores.push(campos.nombre); }
+      else mostrarError('nombre', false);
+
+      return errores;
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const errores = validarReserva();
+      if (errores.length) {
+        errores[0].focus();
+        return;
+      }
+      window.open(waLink(construirMensajeReserva()), '_blank', 'noopener');
+    });
+
+    actualizarPreview();
+
+    /* ---------- Estado abierto / cerrado (horario de Buenos Aires) ---------- */
+    function actualizarEstado() {
+      const tz = { timeZone: 'America/Argentina/Buenos_Aires' };
+      const dia = new Intl.DateTimeFormat('en-US', { ...tz, weekday: 'short' }).format(new Date());
+      const hora = Number(new Intl.DateTimeFormat('en-US', { ...tz, hour: 'numeric', hourCycle: 'h23' }).format(new Date()));
+      const minuto = Number(new Intl.DateTimeFormat('en-US', { ...tz, minute: 'numeric' }).format(new Date()));
+      const min = hora * 60 + minuto;
+
+      // Martes a domingos 12:00–23:00 · Lunes cerrado
+      const abierto = dia !== 'Mon' && min >= 12 * 60 && min < 23 * 60;
+
+      const el = document.getElementById('estadoAbierto');
+      el.innerHTML = abierto
+        ? '<span class="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span> Abierto ahora'
+        : '<span class="h-2 w-2 rounded-full bg-red-400" aria-hidden="true"></span> Cerrado en este momento';
+    }
+    actualizarEstado();
+    setInterval(actualizarEstado, 60000);
+
+    /* ---------- Menú móvil ---------- */
+    const btnMenu = document.getElementById('menuToggle');
+    const menuMovil = document.getElementById('menuMovil');
+    btnMenu.addEventListener('click', () => {
+      const abierto = btnMenu.getAttribute('aria-expanded') === 'true';
+      btnMenu.setAttribute('aria-expanded', String(!abierto));
+      btnMenu.setAttribute('aria-label', abierto ? 'Abrir menú de navegación' : 'Cerrar menú de navegación');
+      menuMovil.classList.toggle('hidden', abierto);
+    });
+    menuMovil.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      btnMenu.setAttribute('aria-expanded', 'false');
+      btnMenu.setAttribute('aria-label', 'Abrir menú de navegación');
+      menuMovil.classList.add('hidden');
+    }));
+
+    /* ---------- Inicialización ---------- */
+    document.getElementById('anio').textContent = new Date().getFullYear();
+    activarTab(tabs[0]);
+    lucide.createIcons();
+  </script>
+</body>
+</html>
