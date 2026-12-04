@@ -16,7 +16,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -25,12 +25,16 @@
         extend: {
           colors: {
             ink: '#0a0a0a',
-            'ink-soft': '#141414',
-            gold: '#d4af37',
-            copper: '#b87333'
+            'ink-soft': '#121212',
+            gold: '#d9a441',
+            'gold-light': '#e8bd6a',
+            copper: '#b87333',
+            cream: '#f3e9d2'
           },
           fontFamily: {
-            gotica: ['"UnifrakturMaguntia"', 'serif'],
+            gotica: ['"UnifrakturCook"', '"Times New Roman"', 'serif'],
+            decor: ['"Cinzel Decorative"', '"Cinzel"', 'serif'],
+            cinzel: ['"Cinzel"', 'Georgia', 'serif'],
             sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
           }
         }
@@ -45,17 +49,17 @@
   </style>
 </head>
 
-<body class="bg-ink text-white font-sans antialiased">
+<body class="bg-ink text-cream font-sans antialiased">
 
   <!-- NAVBAR FLOTANTE -->
-  <header class="fixed top-3 inset-x-3 z-40 rounded-2xl bg-ink/90 backdrop-blur border border-white/10 shadow-lg">
+  <header class="fixed top-3 inset-x-3 z-40 rounded-2xl bg-ink/90 backdrop-blur border border-gold/25 shadow-lg">
     <nav class="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between">
       <a href="#inicio" class="flex items-center gap-3 min-h-[44px]" aria-label="Black Side Barber Studio, ir al inicio">
         <i data-lucide="scissors" class="w-5 h-5 text-gold" aria-hidden="true"></i>
-        <span class="font-gotica text-2xl leading-none">Black Side</span>
+        <span class="font-gotica text-3xl leading-none text-cream">Black Side</span>
       </a>
 
-      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-white/80">
+      <div class="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-[0.2em] font-cinzel text-cream/80">
         <a href="#servicios" class="hover:text-gold transition-colors">Servicios</a>
         <a href="#ubicacion" class="hover:text-gold transition-colors">Ubicación</a>
         <a href="#redes" class="hover:text-gold transition-colors">Redes</a>
@@ -63,23 +67,23 @@
 
       <div class="flex items-center gap-2">
         <a href="#" data-wa=""
-           class="hidden sm:inline-flex items-center gap-2 rounded-lg bg-gold hover:bg-[#e6c35c] text-ink min-h-[44px] px-4 text-sm font-semibold transition-colors">
+           class="hidden sm:inline-flex items-center gap-2 rounded-md bg-gold hover:bg-gold-light text-ink min-h-[44px] px-4 text-xs font-bold uppercase tracking-[0.15em] font-cinzel transition-colors">
           <i data-lucide="calendar-check" class="w-4 h-4" aria-hidden="true"></i>
           Pedir turno
         </a>
         <button id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"
-                class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg hover:bg-white/10 transition-colors">
+                class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-md hover:bg-white/10 transition-colors">
           <i data-lucide="menu" class="w-6 h-6" aria-hidden="true"></i>
         </button>
       </div>
     </nav>
 
-    <div id="mobile-menu" class="hidden flex-col gap-1 px-4 pb-4 md:hidden border-t border-white/10">
-      <a href="#servicios" class="flex items-center min-h-[44px] rounded-lg px-3 hover:bg-white/10 transition-colors">Servicios</a>
-      <a href="#ubicacion" class="flex items-center min-h-[44px] rounded-lg px-3 hover:bg-white/10 transition-colors">Ubicación</a>
-      <a href="#redes" class="flex items-center min-h-[44px] rounded-lg px-3 hover:bg-white/10 transition-colors">Redes</a>
+    <div id="mobile-menu" class="hidden flex-col gap-1 px-4 pb-4 md:hidden border-t border-gold/20">
+      <a href="#servicios" class="flex items-center min-h-[44px] rounded-md px-3 font-cinzel uppercase tracking-[0.15em] text-sm hover:bg-white/10 transition-colors">Servicios</a>
+      <a href="#ubicacion" class="flex items-center min-h-[44px] rounded-md px-3 font-cinzel uppercase tracking-[0.15em] text-sm hover:bg-white/10 transition-colors">Ubicación</a>
+      <a href="#redes" class="flex items-center min-h-[44px] rounded-md px-3 font-cinzel uppercase tracking-[0.15em] text-sm hover:bg-white/10 transition-colors">Redes</a>
       <a href="#" data-wa=""
-         class="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-gold hover:bg-[#e6c35c] text-ink min-h-[44px] font-semibold transition-colors">
+         class="mt-2 inline-flex items-center justify-center gap-2 rounded-md bg-gold hover:bg-gold-light text-ink min-h-[44px] font-bold uppercase tracking-[0.15em] font-cinzel text-sm transition-colors">
         Pedir turno
       </a>
     </div>
@@ -91,24 +95,37 @@
       <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1200"
            alt="Barbero trabajando con navaja en Black Side Barber Studio"
            class="absolute inset-0 w-full h-full object-cover grayscale" width="1200" height="800">
-      <div class="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/85 to-ink"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-ink/75 via-ink/85 to-ink"></div>
 
-      <div class="relative z-10 mx-auto max-w-3xl px-6 pt-28 pb-16 text-center">
-        <p class="uppercase tracking-[0.35em] text-gold text-xs sm:text-sm font-semibold mb-6">San Martín · Buenos Aires</p>
-        <h1 class="font-gotica text-6xl sm:text-8xl leading-none mb-4">Black Side</h1>
-        <p class="uppercase tracking-[0.5em] text-copper text-sm sm:text-base font-semibold mb-8">Barber Studio</p>
-        <p class="text-lg sm:text-xl text-white/80 mb-10 text-balance">
+      <div class="relative z-10 mx-auto max-w-4xl px-6 pt-28 pb-16 text-center">
+        <div class="flex items-center justify-center gap-4 mb-4">
+          <span class="h-px w-12 sm:w-20 bg-gold" aria-hidden="true"></span>
+          <p class="font-cinzel font-semibold uppercase tracking-[0.35em] text-cream text-xs sm:text-sm">Barber Studio</p>
+          <span class="h-px w-12 sm:w-20 bg-gold" aria-hidden="true"></span>
+        </div>
+
+        <h1 class="font-gotica text-7xl sm:text-9xl leading-none text-cream mb-2">Black Side</h1>
+
+        <p class="font-cinzel font-bold uppercase tracking-[0.4em] text-gold text-sm sm:text-base mb-8">San Martín</p>
+
+        <div class="flex items-center justify-center gap-3 mb-8" aria-hidden="true">
+          <span class="h-px w-16 bg-gold/70"></span>
+          <span class="h-1.5 w-1.5 rotate-45 bg-gold"></span>
+          <span class="h-px w-16 bg-gold/70"></span>
+        </div>
+
+        <p class="text-lg sm:text-xl text-cream/80 mb-10 max-w-2xl mx-auto">
           Cortes con carácter, perfilado de barba y una atmósfera que se queda con vos.
         </p>
 
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
           <a href="#" data-wa=""
-             class="inline-flex items-center justify-center gap-2 rounded-lg bg-gold hover:bg-[#e6c35c] text-ink min-h-[48px] px-8 font-semibold shadow-lg transition-colors">
+             class="inline-flex items-center justify-center gap-2 rounded-md bg-gold hover:bg-gold-light text-ink min-h-[48px] px-8 font-bold uppercase tracking-[0.15em] font-cinzel text-sm shadow-lg transition-colors">
             <i data-lucide="calendar-check" class="w-5 h-5" aria-hidden="true"></i>
             Pedir turno por WhatsApp
           </a>
           <a href="#servicios"
-             class="inline-flex items-center justify-center gap-2 rounded-lg border border-gold/60 hover:bg-gold/10 min-h-[48px] px-8 font-semibold transition-colors">
+             class="inline-flex items-center justify-center gap-2 rounded-md border border-gold text-gold hover:bg-gold/10 min-h-[48px] px-8 font-bold uppercase tracking-[0.15em] font-cinzel text-sm transition-colors">
             Ver servicios
           </a>
         </div>
@@ -119,68 +136,68 @@
     <section id="servicios" class="py-24 px-6 bg-ink-soft">
       <div class="mx-auto max-w-6xl">
         <div class="text-center mb-16">
-          <p class="uppercase tracking-[0.35em] text-gold text-xs font-semibold mb-3">Servicios</p>
-          <h2 class="font-gotica text-5xl sm:text-6xl mb-4">Nuestra carta</h2>
-          <p class="text-white/60 max-w-xl mx-auto">Precios de referencia. Pedí tu turno y te confirmamos el valor actualizado.</p>
+          <p class="font-cinzel uppercase tracking-[0.35em] text-gold text-xs font-semibold mb-3">Servicios</p>
+          <h2 class="font-gotica text-6xl sm:text-7xl text-cream mb-4">Nuestra carta</h2>
+          <p class="text-cream/60 max-w-xl mx-auto">Precios de referencia. Pedí tu turno y te confirmamos el valor actualizado.</p>
         </div>
 
         <div class="grid gap-6 md:grid-cols-3">
           <!-- EDITAR precio y duración de cada servicio -->
-          <article class="flex flex-col rounded-2xl bg-ink border border-white/10 p-7 shadow-lg transition-colors hover:border-gold/60">
+          <article class="flex flex-col rounded-xl bg-ink border border-gold/25 p-7 shadow-lg transition-colors hover:border-gold">
             <div class="flex items-center justify-between mb-6">
-              <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gold/15 text-gold">
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-md border border-gold text-gold">
                 <i data-lucide="scissors" class="w-6 h-6" aria-hidden="true"></i>
               </div>
-              <span class="text-2xl font-bold text-gold">$8.000</span>
+              <span class="font-decor text-2xl text-gold">$8.000</span>
             </div>
-            <h3 class="font-gotica text-3xl mb-2">Corte Urbano</h3>
-            <p class="flex items-center gap-2 text-sm text-copper mb-4">
+            <h3 class="font-cinzel font-bold text-2xl uppercase tracking-wide text-cream mb-2">Corte Urbano</h3>
+            <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-copper mb-4">
               <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
               45 min
             </p>
-            <p class="text-white/60 text-sm mb-8 flex-grow">Corte a medida con acabado a navaja y lavado.</p>
+            <p class="text-cream/60 text-sm mb-8 flex-grow">Corte a medida con acabado a navaja y lavado.</p>
             <a href="#" data-wa="Corte Urbano"
-               class="inline-flex items-center justify-center gap-2 rounded-lg bg-gold hover:bg-[#e6c35c] text-ink min-h-[44px] font-semibold transition-colors">
+               class="inline-flex items-center justify-center gap-2 rounded-md bg-gold hover:bg-gold-light text-ink min-h-[44px] font-bold uppercase tracking-[0.15em] font-cinzel text-sm transition-colors">
               <i data-lucide="calendar-check" class="w-4 h-4" aria-hidden="true"></i>
               Pedir turno
             </a>
           </article>
 
-          <article class="flex flex-col rounded-2xl bg-ink border border-white/10 p-7 shadow-lg transition-colors hover:border-gold/60">
+          <article class="flex flex-col rounded-xl bg-ink border border-gold/25 p-7 shadow-lg transition-colors hover:border-gold">
             <div class="flex items-center justify-between mb-6">
-              <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gold/15 text-gold">
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-md border border-gold text-gold">
                 <i data-lucide="sparkles" class="w-6 h-6" aria-hidden="true"></i>
               </div>
-              <span class="text-2xl font-bold text-gold">$5.000</span>
+              <span class="font-decor text-2xl text-gold">$5.000</span>
             </div>
-            <h3 class="font-gotica text-3xl mb-2">Perfilado de Barba</h3>
-            <p class="flex items-center gap-2 text-sm text-copper mb-4">
+            <h3 class="font-cinzel font-bold text-2xl uppercase tracking-wide text-cream mb-2">Perfilado de Barba</h3>
+            <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-copper mb-4">
               <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
               30 min
             </p>
-            <p class="text-white/60 text-sm mb-8 flex-grow">Definición de contornos con navaja y aceite hidratante.</p>
+            <p class="text-cream/60 text-sm mb-8 flex-grow">Definición de contornos con navaja y aceite hidratante.</p>
             <a href="#" data-wa="Perfilado de Barba"
-               class="inline-flex items-center justify-center gap-2 rounded-lg bg-gold hover:bg-[#e6c35c] text-ink min-h-[44px] font-semibold transition-colors">
+               class="inline-flex items-center justify-center gap-2 rounded-md bg-gold hover:bg-gold-light text-ink min-h-[44px] font-bold uppercase tracking-[0.15em] font-cinzel text-sm transition-colors">
               <i data-lucide="calendar-check" class="w-4 h-4" aria-hidden="true"></i>
               Pedir turno
             </a>
           </article>
 
-          <article class="flex flex-col rounded-2xl bg-ink border border-gold/40 p-7 shadow-lg transition-colors hover:border-gold">
+          <article class="flex flex-col rounded-xl bg-ink border-2 border-gold p-7 shadow-lg transition-colors hover:border-gold-light">
             <div class="flex items-center justify-between mb-6">
-              <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gold/15 text-gold">
+              <div class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-gold text-ink">
                 <i data-lucide="crown" class="w-6 h-6" aria-hidden="true"></i>
               </div>
-              <span class="text-2xl font-bold text-gold">$11.000</span>
+              <span class="font-decor text-2xl text-gold">$11.000</span>
             </div>
-            <h3 class="font-gotica text-3xl mb-2">Combo Completo</h3>
-            <p class="flex items-center gap-2 text-sm text-copper mb-4">
+            <h3 class="font-cinzel font-bold text-2xl uppercase tracking-wide text-cream mb-2">Combo Completo</h3>
+            <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-copper mb-4">
               <i data-lucide="clock" class="w-4 h-4" aria-hidden="true"></i>
               60 min
             </p>
-            <p class="text-white/60 text-sm mb-8 flex-grow">Corte de cabello y servicio de barba completo.</p>
+            <p class="text-cream/60 text-sm mb-8 flex-grow">Corte de cabello y servicio de barba completo.</p>
             <a href="#" data-wa="Combo Completo"
-               class="inline-flex items-center justify-center gap-2 rounded-lg bg-gold hover:bg-[#e6c35c] text-ink min-h-[44px] font-semibold transition-colors">
+               class="inline-flex items-center justify-center gap-2 rounded-md bg-gold hover:bg-gold-light text-ink min-h-[44px] font-bold uppercase tracking-[0.15em] font-cinzel text-sm transition-colors">
               <i data-lucide="calendar-check" class="w-4 h-4" aria-hidden="true"></i>
               Pedir turno
             </a>
@@ -189,38 +206,46 @@
       </div>
     </section>
 
+    <!-- DIVISOR DOBLE FILETE DORADO -->
+    <div class="py-6 px-6" aria-hidden="true">
+      <div class="mx-auto max-w-6xl space-y-1.5">
+        <div class="h-px w-full bg-gold"></div>
+        <div class="h-px w-full bg-gold/40"></div>
+      </div>
+    </div>
+
     <!-- UBICACIÓN Y HORARIOS -->
     <section id="ubicacion" class="py-24 px-6">
       <div class="mx-auto max-w-6xl grid gap-12 md:grid-cols-2 items-center">
         <div>
-          <p class="uppercase tracking-[0.35em] text-gold text-xs font-semibold mb-3">Visitanos</p>
-          <h2 class="font-gotica text-5xl sm:text-6xl mb-10">Ubicación</h2>
+          <p class="font-cinzel uppercase tracking-[0.35em] text-gold text-xs font-semibold mb-3">Visitanos</p>
+          <h2 class="font-gotica text-6xl sm:text-7xl text-cream mb-10">Ubicación</h2>
 
           <ul class="space-y-6 mb-10">
             <li class="flex gap-4">
-              <div class="flex-shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-xl bg-gold/15 text-gold">
+              <div class="flex-shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-md border border-gold text-gold">
                 <i data-lucide="map-pin" class="w-5 h-5" aria-hidden="true"></i>
               </div>
               <div>
-                <p class="font-semibold">Dirección</p>
-                <p class="text-white/60">Moreno 3407, San Martín, Buenos Aires</p>
+                <p class="font-cinzel font-bold uppercase tracking-[0.15em] text-sm text-cream">Dirección</p>
+                <p class="text-cream/60">Moreno 3407, San Martín, Buenos Aires</p>
               </div>
             </li>
             <li class="flex gap-4">
-              <div class="flex-shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-xl bg-gold/15 text-gold">
+              <div class="flex-shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-md border border-gold text-gold">
                 <i data-lucide="clock" class="w-5 h-5" aria-hidden="true"></i>
               </div>
               <div>
-                <p class="font-semibold">Horarios de atención</p>
+                <p class="font-cinzel font-bold uppercase tracking-[0.15em] text-sm text-cream">Horarios de atención</p>
                 <!-- EDITAR horarios -->
-                <p class="text-white/60">Lunes a Sábados de 10:00 a 20:00 hs</p>
+                <p class="text-cream/60">Lunes a Sábados de 10:00 a 20:00 hs</p>
               </div>
             </li>
           </ul>
 
           <a href="https://www.google.com/maps/search/?api=1&query=Moreno+3407%2C+San+Mart%C3%ADn%2C+Buenos+Aires"
              target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center justify-center gap-2 rounded-lg bg-gold hover:bg-[#e6c35c] text-ink min-h-[48px] px-6 font-semibold transition-colors">
+             class="inline-flex items-center justify-center gap-2 rounded-md bg-gold hover:bg-gold-light text-ink min-h-[48px] px-6 font-bold uppercase tracking-[0.15em] font-cinzel text-sm transition-colors">
             <i data-lucide="navigation" class="w-5 h-5" aria-hidden="true"></i>
             Cómo llegar en Google Maps
           </a>
@@ -230,7 +255,7 @@
           <iframe
             title="Mapa de Black Side Barber Studio en Moreno 3407, San Martín"
             src="https://www.google.com/maps?q=Moreno+3407,+San+Mart%C3%ADn,+Buenos+Aires&output=embed"
-            class="w-full h-64 md:h-80 rounded-xl border border-white/10 shadow-lg"
+            class="w-full h-64 md:h-80 rounded-xl border border-gold/30 shadow-lg"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
             allowfullscreen></iframe>
@@ -241,16 +266,16 @@
     <!-- REDES -->
     <section id="redes" class="py-20 px-6 bg-ink-soft">
       <div class="mx-auto max-w-3xl text-center">
-        <p class="uppercase tracking-[0.35em] text-gold text-xs font-semibold mb-3">Seguinos</p>
-        <h2 class="font-gotica text-4xl sm:text-5xl mb-10">Black Side en redes</h2>
+        <p class="font-cinzel uppercase tracking-[0.35em] text-gold text-xs font-semibold mb-3">Seguinos</p>
+        <h2 class="font-gotica text-5xl sm:text-6xl text-cream mb-10">Black Side en redes</h2>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
           <a href="https://www.instagram.com/blackside.barber/" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 hover:border-gold hover:text-gold min-h-[48px] px-6 font-semibold transition-colors">
+             class="inline-flex items-center justify-center gap-2 rounded-md border border-gold text-gold hover:bg-gold/10 min-h-[48px] px-6 font-bold uppercase tracking-[0.15em] font-cinzel text-sm transition-colors">
             <i data-lucide="instagram" class="w-5 h-5" aria-hidden="true"></i>
             @blackside.barber
           </a>
           <a href="https://www.tiktok.com/@blackside.barber" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 hover:border-gold hover:text-gold min-h-[48px] px-6 font-semibold transition-colors">
+             class="inline-flex items-center justify-center gap-2 rounded-md border border-gold text-gold hover:bg-gold/10 min-h-[48px] px-6 font-bold uppercase tracking-[0.15em] font-cinzel text-sm transition-colors">
             <i data-lucide="music-2" class="w-5 h-5" aria-hidden="true"></i>
             TikTok
           </a>
@@ -260,11 +285,11 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="border-t border-white/10 py-10 px-6">
-    <div class="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/60">
-      <div class="flex items-center gap-3 text-white">
+  <footer class="border-t border-gold/25 py-10 px-6">
+    <div class="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-cream/60">
+      <div class="flex items-center gap-3 text-cream">
         <i data-lucide="scissors" class="w-5 h-5 text-gold" aria-hidden="true"></i>
-        <span class="font-gotica text-2xl">Black Side</span>
+        <span class="font-gotica text-3xl">Black Side</span>
       </div>
       <p>&copy; <span id="year"></span> Black Side Barber Studio · San Martín, Buenos Aires</p>
     </div>
@@ -280,7 +305,7 @@
     (function () {
       // CONFIGURACIÓN: reemplazá el número por el de WhatsApp del local (código de país + área + número, sin espacios ni guiones)
       var CONFIG = {
-        numero: '5491153120478',
+        numero: '54911XXXXXXXX',
         nombre: 'Black Side Barber Studio'
       };
 
